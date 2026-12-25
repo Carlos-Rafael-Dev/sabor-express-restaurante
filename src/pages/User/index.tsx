@@ -6,6 +6,7 @@ import Header from "../../components/Header";
 import Card from "../../components/Card";
 import { usePedido } from "../../hooks/usePedido";
 import { useEffect } from "react";
+import { PedidoCard } from "../../components/PedidoCard";
 
 export default function UsuarioPage() {
   const { usuario, logout, historicoPedidos } = useUsuario();
@@ -23,6 +24,11 @@ export default function UsuarioPage() {
 
   if (!usuario) {
     return <p>Você precisa estar logado para acessar essa página.</p>;
+  }
+
+  function handleLogout() {
+    logout();
+    navigate("/", { replace: true });
   }
 
   const endereco = usuario.getEndereco();
@@ -72,41 +78,15 @@ export default function UsuarioPage() {
           </NavLink>
         </Card>
 
-        {/* PEDIDO ATUAL */}
-        {pedidosAtivos.length > 0 && (
+      {/* PEDIDO ATUAL */}
+      {pedidosAtivos.length > 0 && (
           <Card>
             <h3>Pedido em andamento</h3>
-
-            {pedidosAtivos.map((pedido) => (
-              <div key={pedido.getId()} className="pedido-atual">
-                <div className="historico-header">
-                  <div>
-                    <strong>Pedido #{pedido.getId().slice(0, 8)}</strong>
-                    <div className="pedido-data">
-                      {pedido.getDataInicialFormatada()}
-                      {pedido.getHorarioInicial()}
-                    </div>
-                  </div>
-
-                  <span
-                    className={`pedido-status status-${pedido.getStatus()}`}
-                  >
-                    {pedido.getStatusLabel()}
-                  </span>
-                </div>
-
-                <div className="historico-resumo">
-                  {pedido.getResumoPedido().map((item, i) => (
-                    <p key={i}>
-                      <strong>{item.nome}</strong>
-                      {item.observacao && <span> - {item.observacao}</span>}
-                    </p>
-                  ))}
-                </div>
-
-                <strong>Total: R$ {pedido.calcularTotal().toFixed(2)}</strong>
-              </div>
-            ))}
+            <div className="pedidos-stack">
+              {pedidosAtivos.map((pedido) => (
+                <PedidoCard key={pedido.getId()} pedido={pedido} variante="ativo" />
+              ))}
+            </div>
           </Card>
         )}
 
@@ -115,55 +95,33 @@ export default function UsuarioPage() {
           <h3>Histórico de pedidos</h3>
 
           {pedidoFinalizados.length === 0 ? (
-            <p>Ainda não há pedidos concluídos.</p>
+            <p className="usuario-vazio">Ainda não há pedidos concluídos.</p>
           ) : (
-            <ul className="historico-lista">
+            <div className="pedidos-stack">
               {pedidoFinalizados.map((pedido) => (
-                <li key={pedido.getId()} className="historico-item">
-                  <div className="historico-header">
-                    <div>
-                      <strong>Pedido #{pedido.getId().slice(0, 8)}</strong>
-                      <div className="pedido-data">
-                        <div>{pedido.getDataInicialFormatada()}</div>
-                        <div>
-                          <span>{pedido.getHorarioInicial()}</span>{" "}
-                          <span>{pedido.getHorarioFinal()}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <span
-                      className={`pedido-status status-${pedido.getStatus()}`}
-                    >
-                      {pedido.getStatusLabel()}
-                    </span>
-                  </div>
-
-                  <div className="historico-resumo">
-                    {pedido.getResumoPedido().map((item, i) => (
-                      <p key={i}>
-                        <strong>{item.nome}</strong>
-                        {item.observacao && <span> - {item.observacao}</span>}
-                      </p>
-                    ))}
-                  </div>
-
-                  <strong>Total: R$ {pedido.calcularTotal().toFixed(2)}</strong>
-                </li>
+                <PedidoCard
+                  key={pedido.getId()}
+                  pedido={pedido}
+                  variante="historico"
+                />
               ))}
-            </ul>
+            </div>
           )}
         </Card>
 
         {/* AÇÕES */}
         <div className="usuario-acoes">
-          <NavLink to="/">
-            <Button variant="secondary">Voltar ao cardápio</Button>
+          <NavLink to="/" className="usuario-link-btn usuario-link-btn--secondary">
+            Voltar ao cardápio
           </NavLink>
 
-          <NavLink to="/">
-            <Button onClick={logout}>Sair</Button>
-          </NavLink>
+          <Button
+            type="button"
+            className="usuario-btn-sair"
+            onClick={handleLogout}
+          >
+            Sair
+          </Button>
         </div>
       </section>
     </>

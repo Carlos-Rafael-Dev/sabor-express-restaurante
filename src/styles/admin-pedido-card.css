@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Card Administrativo de Pedido
+   ========================================================================== */
+   .admin-pedido-card {
+    background-color: #f7b519;
+    border-radius: 10px;
+    padding: 18px 20px 16px;
+    color: #111827;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(17, 24, 39, 0.08);
+    min-width: 0;
+  }
+  
+  .admin-pedido-card .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  
+  .pedido-numero {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: 0.02em;
+  }
+  
+  /* Botão e badge de estado sobre o cartão amarelo */
+  .pedido-status,
+  .pedido-status-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  
+  .pedido-status-btn {
+    border: 1px solid transparent;
+    background-color: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease,
+      border-color 0.15s ease;
+  }
+  
+  .pedido-status-btn:hover {
+    background-color: rgba(255, 255, 255, 0.85);
+  }
+  
+  .pedido-status-btn:focus-visible {
+    outline: 2px solid #111827;
+    outline-offset: 2px;
+  }
+  
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: currentColor;
+    flex-shrink: 0;
+  }
+  
+  /* Cores distintas por etapa (contraste legível no amarelo e no menu branco) */
+  .status-ABERTO {
+    color: #b91c1c;
+  }
+  
+  .status-PREPARANDO {
+    color: #9a3412;
+  }
+  
+  .status-EM_ROTA {
+    color: #0369a1;
+  }
+  
+  .status-FINALIZADO {
+    color: #15803d;
+  }
+  
+  .status-CANCELADO {
+    color: #374151;
+  }
+  
+  .pedido-status-btn.status-ABERTO {
+    background-color: #fef2f2;
+    border-color: rgba(185, 28, 28, 0.25);
+  }
+  
+  .pedido-status-btn.status-PREPARANDO {
+    background-color: #fff7ed;
+    border-color: rgba(154, 52, 18, 0.25);
+  }
+  
+  .pedido-status-btn.status-EM_ROTA {
+    background-color: #f0f9ff;
+    border-color: rgba(3, 105, 161, 0.25);
+  }
+  
+  .pedido-status-btn.status-FINALIZADO {
+    background-color: #f0fdf4;
+    border-color: rgba(21, 128, 61, 0.25);
+  }
+  
+  .pedido-status-btn.status-CANCELADO {
+    background-color: rgba(255, 255, 255, 0.65);
+    border-color: rgba(55, 65, 81, 0.25);
+  }
+  
+  .status-caret {
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  
+  .status-caret.is-open {
+    transform: rotate(180deg);
+  }
+  
+  /* Dropdown */
+  .status-dropdown-wrapper {
+    position: relative;
+  }
+  
+  .status-dropdown {
+    position: relative;
+  }
+  
+  .status-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 164px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(17, 24, 39, 0.18);
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 40;
+  }
+  
+  .status-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  
+  .status-option:hover {
+    background-color: #f3f4f6;
+  }
+  
+  .status-option.is-atual {
+    background-color: rgba(11, 110, 53, 0.1);
+  }
+  
+  .status-check {
+    margin-left: auto;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  
+  /* Linhas de informação */
+  .card-linhas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .card-linha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: #1f2937;
+    min-width: 0;
+  }
+  
+  .card-linha span:not(.icon) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .card-linha .icon {
+    flex-shrink: 0;
+    font-size: 0.92rem;
+    opacity: 0.85;
+  }
+  
+  .separador-hora {
+    color: #4b5563;
+    font-weight: 600;
+  }
+  
+  /* Divisor e rodapé */
+  .card-divider {
+    width: 100%;
+    border-top: 1.5px dashed #1f2937;
+    margin-top: 2px;
+  }
+  
+  .card-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  
+  .card-footer strong {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #111827;
+  }

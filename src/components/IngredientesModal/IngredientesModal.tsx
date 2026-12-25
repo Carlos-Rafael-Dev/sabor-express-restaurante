@@ -3,6 +3,7 @@ import type { Prato } from "../../domain/entities/Prato";
 import Button from "../Button";
 import IngredienteItem from "./IngredienteItem";
 import { Combo } from "../../domain/entities/Combo";
+import "../../styles/ingredientes-modal.css";
 
 type Props = {
   prato: Prato;
@@ -36,12 +37,14 @@ export default function IngredientesModal({
       setPratoEditado(null);
     } else {
       setPratoEditado(prato.clonar());
+      setPratosCombo([]);
+      setPratoSelecionadoId(null);
     }
   }, [prato, aberto]);
 
   if (!aberto) return null;
 
-  function ToggleIngrediente(id: string) {
+  function toggleIngrediente(id: string) {
     if (pratoEditado) {
       setPratoEditado((prev) => prev!.toggleIngrediente(id));
     }
@@ -68,59 +71,100 @@ export default function IngredientesModal({
   }
 
   const ingredientesVisiveis =
-    pratoEditado?.getIngredientes() ?? 
-    pratoSelecionado?.getIngredientes() ?? 
+    pratoEditado?.getIngredientes() ??
+    pratoSelecionado?.getIngredientes() ??
     [];
 
+  const temItemRemovido =
+    prato instanceof Combo
+      ? pratosCombo.some((p) =>
+          p
+            .getIngredientes()
+            .some((ing) => !ing.obrigatorio && ing.selecionado === false)
+        )
+      : ingredientesVisiveis.some(
+          (ing) => !ing.obrigatorio && ing.selecionado === false
+        );
+
   const pratoParaResumo = pratoEditado ?? pratoSelecionado ?? prato;
+  const imagemHero = pratoSelecionado?.getImagem() ?? prato.getImagem();
+  const categoriaLabel = String(prato.getCategoria());
 
   return (
-    <div className="modal-overlay">
-      <div className="modal">
-        <header>
-          <h2>{prato.getNome()}</h2>
-          <p>
-            {prato instanceof Combo
-              ? "Personalize os ingredientes do Combo"
-              : "Personalize do seu jeito"}
-          </p>
-          <button onClick={onFechar}>X</button>
+    <div className="modal-overlay" onClick={onFechar}>
+      <div
+        className="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-prato-titulo"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <header className="modal-hero">
+          <div className="modal-hero__meta">
+            <span className="modal-hero__badge">Personalizar</span>
+            <span className="modal-hero__categoria">{categoriaLabel}</span>
+          </div>
+
+          <button
+            type="button"
+            className="modal-hero__fechar"
+            onClick={onFechar}
+            aria-label="Fechar modal"
+          >
+            ✕
+          </button>
+
+          <img
+            src={imagemHero}
+            alt={prato.getNome()}
+            className="modal-hero__img"
+          />
         </header>
 
-        {prato instanceof Combo && (
-          <section className="abas-pratos">
-            {pratosCombo.map((p) => (
-              <button
-                key={p.getId()}
-                className={pratoSelecionado?.getId() === pratoSelecionadoId ? "ativo" : "" }
-                onClick={() => setPratoSelecionadoId(p.getId())}
-              >
-                {p.getNome()}
-              </button>
+        <div className="modal-body">
+          <div className="modal-titulo-bloco">
+            <h2 id="modal-prato-titulo">{prato.getNome()}</h2>
+            <p className="modal-subtitulo">
+              {pratoParaResumo.totalIngredientesSelecionados()} ingredientes
+            </p>
+            <span className="modal-kcal">
+              {Math.round(pratoParaResumo.kcalTotal)} kcal
+            </span>
+          </div>
+
+          {prato instanceof Combo && (
+            <section className="abas-pratos" aria-label="Itens do combo">
+              {pratosCombo.map((p) => (
+                <button
+                  key={p.getId()}
+                  type="button"
+                  className={p.getId() === pratoSelecionadoId ? "ativo" : ""}
+                  onClick={() => setPratoSelecionadoId(p.getId())}
+                >
+                  {p.getNome()}
+                </button>
+              ))}
+            </section>
+          )}
+
+          <section className="lista">
+            {ingredientesVisiveis.map((ingrediente) => (
+              <IngredienteItem
+                key={ingrediente.ingredienteId}
+                ingrediente={ingrediente}
+                onToggle={() => toggleIngrediente(ingrediente.ingredienteId)}
+              />
             ))}
           </section>
+        </div>
+
+        {temItemRemovido && (
+          <footer className="modal-footer">
+            <Button type="button" onClick={salvar}>
+              Salvar personalização
+            </Button>
+          </footer>
         )}
-
-        <section className="resumo">
-          <span>🔥 {pratoParaResumo.kcalTotal} kcal</span>
-          <span>
-            🧾 {pratoParaResumo.totalIngredientesSelecionados()} ingredientes
-          </span>
-        </section>
-
-        <section className="lista">
-          {ingredientesVisiveis.map((ingrediente) => (
-            <IngredienteItem
-              key={ingrediente.ingredienteId}
-              ingrediente={ingrediente}
-              onToggle={() => ToggleIngrediente(ingrediente.ingredienteId)}
-            />
-          ))}
-        </section>
-
-        <footer>
-          <Button onClick={salvar}>Salvar personalização</Button>
-        </footer>
       </div>
     </div>
   );

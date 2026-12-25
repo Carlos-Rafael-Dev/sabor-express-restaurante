@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Página de Endereço
+   ========================================================================== */
+   .endereco-page {
+    min-height: calc(100dvh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+    background-color: var(--color-bg, #ffffff);
+  }
+  
+  .endereco-card {
+    width: min(420px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .endereco-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .endereco-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #4b5563;
+    line-height: 1.2;
+  }
+  
+  .endereco-header p {
+    font-size: 0.98rem;
+    color: #6b7280;
+  }
+  
+  .endereco-campos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .endereco-input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #9ca3af;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: var(--color-text, #333333);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .endereco-input::placeholder {
+    color: #9ca3af;
+  }
+  
+  .endereco-input:focus {
+    outline: none;
+    border-color: #009e49;
+    box-shadow: 0 0 0 3px rgba(0, 158, 73, 0.14);
+  }
+  
+  .endereco-erro {
+    margin: -4px 0 0;
+    font-size: 0.875rem;
+    color: var(--color-secondary, #ea4335);
+  }
+  
+  .acoes-endereco {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 4px;
+  }
+  
+  .endereco-submit {
+    width: 100%;
+    height: 48px;
+    border-radius: 8px;
+    background-color: #009e49;
+    border-color: #009e49;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  
+  .endereco-submit:hover {
+    background-color: #00853e;
+    border-color: #00853e;
+  }
+  
+  .endereco-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #0284c7;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  
+  .endereco-voltar:hover {
+    text-decoration: underline;
+  }
+  
+  .endereco-aviso {
+    text-align: center;
+    color: #4b5563;
+    font-size: 0.98rem;
+  }
+  
+  @media (max-width: 640px) {
+    .endereco-page {
+      align-items: flex-start;
+      padding-top: 32px;
+    }
+  
+    .endereco-header h1 {
+      font-size: 1.55rem;
+    }
+  }

@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Catálogo Administrativo (Menu Itens)
+   ========================================================================== */
+   .admin-catalogo-page {
+    padding: 28px 36px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .catalogo-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  
+  .total-itens {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111827;
+    padding-top: 6px;
+  }
+  
+  .add-item-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 148px;
+  }
+  
+  .btn-add-item {
+    height: 40px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: #0b6e35;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  
+  .btn-add-item:hover {
+    background-color: #09592b;
+  }
+  
+  .dropdown-add-item {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+    z-index: 30;
+  }
+  
+  .dropdown-add-item button {
+    height: 36px;
+    padding: 0 14px;
+    border: none;
+    background-color: #f4b41a;
+    color: #111827;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+  }
+  
+  .dropdown-add-item button + button {
+    border-top: 1px solid rgba(17, 24, 39, 0.12);
+  }
+  
+  .dropdown-add-item button:hover {
+    filter: brightness(0.96);
+  }
+  
+  .catalogo-filtros {
+    display: flex;
+    justify-content: center;
+    margin-top: 4px;
+  }
+  
+  .titulo-categoria {
+    margin: 4px 0 6px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+  }
+  
+  .catalogo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+  
+  .catalogo-vazio {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #6b7280;
+    padding: 24px 0;
+  }
+  
+  @media (max-width: 1200px) {
+    .catalogo-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 900px) {
+    .admin-catalogo-page {
+      padding: 20px 16px 36px;
+    }
+  
+    .catalogo-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+  
+  @media (max-width: 560px) {
+    .catalogo-topo {
+      align-items: center;
+    }
+  
+    .add-item-wrapper {
+      width: 124px;
+    }
+  
+    .catalogo-grid {
+      grid-template-columns: 1fr;
+    }
+  }

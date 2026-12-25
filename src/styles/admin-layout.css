@@ -1,0 +1,315 @@
+/* ==========================================================================
+   Layout Administrativo (Sidebar + Topbar + Pedidos)
+   ========================================================================== */
+   .admin-shell {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    background-color: #ffffff;
+  }
+  
+  /* Sidebar verde */
+  .admin-sidebar {
+    background-color: #0b6e35;
+    color: #ffffff;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  
+  .admin-sidebar__brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  
+  .admin-sidebar__brand img {
+    width: 132px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+  
+  .admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  
+  .admin-nav__link {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 500;
+    padding: 6px 8px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  
+  .admin-nav__link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .admin-nav__link.is-active {
+    color: #ffffff;
+    font-weight: 700;
+    background-color: rgba(255, 255, 255, 0.14);
+  }
+  
+  /* Coluna principal */
+  .admin-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Topbar cinza clara */
+  .admin-topbar {
+    height: 76px;
+    background-color: #e5e4e0;
+    padding: 0 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  
+  .admin-topbar__titulo {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #111827;
+    text-transform: uppercase;
+  }
+  
+  .admin-topbar__acoes {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  
+  .admin-icon-btn {
+    position: relative;
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 6px;
+    color: #1f2937;
+  }
+  
+  .admin-badge-dot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .admin-avatar-wrap {
+    position: relative;
+  }
+  
+  .admin-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    background-color: #0b6e35;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  
+  .admin-avatar-menu {
+    position: absolute;
+    top: 52px;
+    right: 0;
+    min-width: 160px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 20;
+  }
+  
+  .admin-avatar-nome {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #111827;
+  }
+  
+  .admin-avatar-menu button {
+    border: none;
+    background: #f3f4f6;
+    color: #111827;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+  
+  /* Conteúdo */
+  .admin-content {
+    padding: 36px 44px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  
+  /* Filtros em pílula */
+  .admin-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+  
+  .admin-filtro-pill {
+    min-width: 168px;
+    height: 42px;
+    padding: 0 24px;
+    border-radius: 10px;
+    border: 1.5px solid #34a86b;
+    background-color: #ffffff;
+    color: #34a86b;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  
+  .admin-filtro-pill.is-active {
+    background-color: #0b6e35;
+    border-color: #0b6e35;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  
+  /* Cards de pedidos */
+  .lista-cards-pedidos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+  
+  .admin-vazio {
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.95rem;
+  }
+  
+  /* Responsividade */
+  @media (max-width: 900px) {
+    .admin-shell {
+      grid-template-columns: 1fr;
+    }
+  
+    .admin-sidebar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 58px;
+      height: auto;
+      padding: 8px 14px;
+      box-shadow: 0 4px 14px rgba(17, 24, 39, 0.12);
+    }
+  
+    .admin-sidebar__brand img {
+      width: auto;
+      height: 40px;
+      max-width: 120px;
+    }
+  
+    .admin-nav {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+  
+    .admin-nav::-webkit-scrollbar {
+      display: none;
+    }
+  
+    .admin-nav__link {
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-size: 0.9rem;
+      padding: 6px 10px;
+    }
+  
+    .admin-topbar {
+      height: 64px;
+      padding: 0 16px;
+    }
+  
+    .admin-topbar__titulo {
+      font-size: 1.05rem;
+    }
+  
+    .admin-content {
+      padding: 24px 16px 36px;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .admin-sidebar {
+      padding: 8px 12px;
+      gap: 10px;
+    }
+  
+    .admin-sidebar__brand img {
+      height: 34px;
+      max-width: 104px;
+    }
+  
+    .admin-nav__link {
+      font-size: 0.85rem;
+      padding: 5px 8px;
+    }
+  
+    .admin-avatar {
+      width: 38px;
+      height: 38px;
+      font-size: 0.82rem;
+    }
+  
+    .admin-filtros {
+      gap: 10px;
+    }
+  
+    .admin-filtro-pill {
+      flex: 1 1 calc(33.333% - 10px);
+      min-width: 0;
+      padding: 0 10px;
+      font-size: 0.88rem;
+    }
+  }

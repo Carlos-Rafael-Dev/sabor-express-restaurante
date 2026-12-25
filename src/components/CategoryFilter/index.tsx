@@ -10,6 +10,7 @@ import sobremessas from "../../assets/categorias/sobremessas.png";
 import sobremessasAtivo from "../../assets/categorias/sobremessas-ativo.png";
 import combos from "../../assets/categorias/combos.png";
 import combosAtivo from "../../assets/categorias/combos-ativo.png";
+import "../../styles/category-filter.css";
 
 type Props = {
   categoriaAtiva: CategoriaPrato;
@@ -24,34 +25,39 @@ const iconesCategoria: Record<
     normal: saladas,
     ativo: saladasAtivo,
   },
-
   [CategoriaPrato.MASSAS]: {
     normal: massas,
     ativo: massasAtivo,
   },
-
   [CategoriaPrato.BEBIDAS]: {
     normal: bebidas,
     ativo: bebidasAtivo,
   },
-
   [CategoriaPrato.SOBREMESAS]: {
     normal: sobremessas,
     ativo: sobremessasAtivo,
   },
-
   [CategoriaPrato.COMBOS]: {
     normal: combos,
     ativo: combosAtivo,
   },
 };
 
+function formatarLabel(categoria: string) {
+  const texto = categoria.toLowerCase();
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
 export default function CategoryFilter({
   categoriaAtiva,
   onSelecionar,
 }: Props) {
   return (
-    <div className="category-filter">
+    <div
+      className="category-filter"
+      role="tablist"
+      aria-label="Categorias do cardápio"
+    >
       {Object.values(CategoriaPrato).map((categoria) => {
         const ativo = categoriaAtiva === categoria;
 
@@ -60,10 +66,12 @@ export default function CategoryFilter({
             className={`category-card ${ativo ? "ativo" : ""}`}
             key={categoria}
             type="button"
+            role="tab"
+            aria-selected={ativo}
+            aria-pressed={ativo}
             onClick={() => {
               if (!ativo) onSelecionar(categoria);
             }}
-            aria-pressed={ativo}
           >
             <img
               src={
@@ -71,9 +79,10 @@ export default function CategoryFilter({
                   ? iconesCategoria[categoria].ativo
                   : iconesCategoria[categoria].normal
               }
-              alt={categoria}
+              alt=""
+              aria-hidden="true"
             />
-            <span>{categoria}</span>
+            <span className="category-label">{formatarLabel(categoria)}</span>
           </button>
         );
       })}

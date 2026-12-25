@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Ajustes do Modal Adicionar / Editar Combo (Admin)
+   ========================================================================== */
+   .ncm-top-grid {
+    display: grid;
+    grid-template-columns: 205px minmax(0, 1fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+  
+  .ncm-upload-box {
+    min-height: 174px;
+  }
+  
+  .ncm-fields {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  
+  .ncm-items-box {
+    min-height: 180px;
+    max-height: 260px;
+  }
+  
+  .ncm-item-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 24px;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .ncm-item-row:last-child {
+    border-bottom: none;
+  }
+  
+  .ncm-item-nome {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #111827;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .ncm-item-qtd {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: #9ca3af;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  
+  .ncm-qtd-input {
+    width: 58px;
+    height: 36px;
+    border: 1.5px solid #9ca3af;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #111827;
+  }
+  
+  .ncm-qtd-input:focus {
+    outline: none;
+    border-color: #009e49;
+  }
+  
+  .ncm-footer {
+    justify-content: flex-end;
+  }
+  
+  @media (max-width: 640px) {
+    .ncm-top-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .ncm-upload-box {
+      min-height: 150px;
+    }
+  
+    .ncm-item-row {
+      grid-template-columns: minmax(0, 1fr) 24px;
+      row-gap: 8px;
+    }
+  
+    .ncm-item-qtd {
+      grid-column: 1 / -1;
+      justify-content: space-between;
+    }
+  }

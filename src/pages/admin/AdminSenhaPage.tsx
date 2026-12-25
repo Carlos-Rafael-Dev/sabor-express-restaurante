@@ -20,59 +20,72 @@ export default function AdminSenhaPage() {
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
 
-  // 🚨 Proteção: se entrou direto na rota sem passar pelo login
   if (!state?.nome || !state?.telefone) {
     return <Navigate to="/login" replace />;
   }
 
   const { nome, telefone } = state;
 
-  function handleValidarSenha() {
+  function handleValidarSenha(e: React.FormEvent) {
+    e.preventDefault();
+
+    if (!senha.trim()) {
+      setErro("Digite a senha administrativa para continuar.");
+      return;
+    }
+
     if (senha !== ADMIN_CONFIG.SENHA) {
       setErro("Senha administrativa incorreta.");
       return;
     }
 
-    // Login como ADMIN
+    setErro("");
     login(nome, telefone, TipoUsuario.ADMIN);
-
-    // Redireciona para painel admin
     navigate("/admin/pedidos", { replace: true });
   }
 
   return (
     <section className="admin-senha-page">
-      <h2>🔐 Acesso Administrativo</h2>
-      <p>Digite a senha para acessar o painel de gestão.</p>
+      <form
+        className="admin-senha-card"
+        onSubmit={handleValidarSenha}
+        noValidate
+      >
+        <header className="admin-senha-header">
+          <h1>🔐 Acesso Administrativo</h1>
+          <p>Digite a senha para acessar o painel de gestão.</p>
+        </header>
 
-      <input
-        type="password"
-        placeholder="Senha do administrador"
-        value={senha}
-        onChange={(e) => {
-          setSenha(e.target.value);
-          setErro("");
-        }}
-      />
+        <div className="admin-senha-campos">
+          <input
+            type="password"
+            className="admin-senha-input"
+            placeholder="Senha do administrador"
+            value={senha}
+            onChange={(e) => {
+              setSenha(e.target.value);
+              setErro("");
+            }}
+            autoComplete="current-password"
+          />
+        </div>
 
-      {erro && (
-        <p style={{ color: "red", marginTop: 8 }}>
-          {erro}
-        </p>
-      )}
+        {erro && <p className="admin-senha-erro">{erro}</p>}
 
-      <div style={{ display: "flex", gap: 12, marginTop: 16 }}>
-        <Button onClick={handleValidarSenha}>
-          Entrar no Painel
-        </Button>
+        <div className="admin-senha-acoes">
+          <Button type="submit" className="admin-senha-submit">
+            Entrar no Painel
+          </Button>
 
-        <Button
-          variant="secondary"
-          onClick={() => navigate("/login", { replace: true })}
-        >
-          Voltar
-        </Button>
-      </div>
+          <button
+            type="button"
+            className="admin-senha-voltar"
+            onClick={() => navigate("/login", { replace: true })}
+          >
+            ← voltar
+          </button>
+        </div>
+      </form>
     </section>
   );
 }

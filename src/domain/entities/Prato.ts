@@ -62,36 +62,35 @@ export class Prato {
 
   get kcalTotal(): number {
     return this.ingredientes.reduce((total, ing) => {
+      const ativo = ing.obrigatorio || (ing.selecionado ?? true);
+      if (!ativo) return total;
 
-      const base = buscarIngrediente(ing.ingredienteId)
-  
-      if (!base) return total
-  
-      const kcal = (ing.quantidade * base.kcalPor100g) / 100
-  
-      return total + kcal
-  
-    }, 0)
+      const base = buscarIngrediente(ing.ingredienteId);
+      if (!base) return total;
+
+      const kcal = (ing.quantidade * base.kcalPor100g) / 100;
+      return total + kcal;
+    }, 0);
   }
 
   totalIngredientesSelecionados(): number {
-    return this.ingredientes.filter((i) => i.selecionado).length;
+    return this.ingredientes.filter(
+      (i) => i.obrigatorio || (i.selecionado ?? true)
+    ).length;
   }
 
   toggleIngrediente(ingredienteId: string): Prato {
-    const ingredientesAtualizados = this.ingredientes.map((ing) =>
-      {
-        if (ing.ingredienteId === ingredienteId && !ing.obrigatorio) {
+    const ingredientesAtualizados = this.ingredientes.map((ing) => {
+      if (ing.ingredienteId === ingredienteId && !ing.obrigatorio) {
+        const atualSelecionado = ing.selecionado ?? true;
+        return {
+          ...ing,
+          selecionado: !atualSelecionado,
+        };
+      }
 
-          return {
-            ...ing,
-            selecionado: !ing.selecionado
-          }
-    
-        }
-    
-        return { ...ing }
-      });
+      return { ...ing };
+    });
 
     return this.clonarComIngredientes(ingredientesAtualizados);
   }
@@ -104,7 +103,8 @@ export class Prato {
       this.descricao,
       this.preco,
       this.categoria,
-      novos
+      novos,
+      this.selos
     );
   }
 
@@ -156,7 +156,8 @@ export class Prato {
       this.descricao,
       this.preco,
       this.categoria,
-      this.ingredientes.map((i) => ({ ...i }))
+      this.ingredientes.map((i) => ({ ...i })),
+      this.selos
     );
   }
 }

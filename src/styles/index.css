@@ -1,0 +1,28 @@
+/* Base e componentes compartilhados */
+@import "./components.css";
+@import "./header.css";
+@import "./footer.css";
+
+/* Seções da Home */
+@import "./hero.css";
+@import "./ticker-marquee.css";
+@import "./category-filter.css";
+@import "./cardapio-carousel.css";
+@import "./menu-item.css";
+@import "./sobre-section.css";
+@import "./contato-section.css";
+
+/* Fluxos, painéis e modais */
+@import "./cart.css";
+@import "./ingredientes-modal.css";
+@import "./usuario-page.css";
+@import "./usuario-admin.css";
+@import "./endereco-page.css";
+@import "./login-page.css";
+@import "./admin-senha-page.css";
+@import "./admin-layout.css";
+@import "./admin-catalogo.css";
+@import "./card-admin.css";
+@import "./novo-prato-modal.css";
+@import "./novo-combo-modal.css";
+@import "./admin-pedido-card.css";

@@ -1,0 +1,96 @@
+/* SOBRE */
+.sobre-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    min-height: 460px;
+  }
+  
+  .sobre-imagem {
+    min-width: 0;
+    overflow: hidden;
+  }
+  
+  .sobre-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  
+  .sobre-conteudo {
+    min-width: 0;
+    background-color: #0b6e35;
+    color: #ffffff;
+    padding: 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+  }
+  
+  .sobre-box-img {
+    width: 120px;
+    height: auto;
+    margin: 0 auto 8px;
+  }
+  
+  .sobre-conteudo h2 {
+    font-size: 2.2rem;
+    line-height: 1.2;
+  }
+  
+  .sobre-conteudo p {
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 480px;
+  }
+  
+  @media (max-width: 900px) {
+    .sobre-section {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+  
+    .sobre-imagem img {
+      height: 280px;
+    }
+  
+    .sobre-conteudo {
+      padding: 44px 24px;
+      gap: 16px;
+    }
+  
+    .sobre-conteudo h2 {
+      font-size: 1.75rem;
+    }
+  
+    .sobre-conteudo p {
+      max-width: none;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .sobre-imagem img {
+      height: 280px;
+    }
+  
+    .sobre-conteudo {
+      padding: 44px 44px;
+      gap: 14px;
+    }
+  
+    .sobre-box-img {
+      width: 96px;
+      margin-bottom: 4px;
+    }
+  
+    .sobre-conteudo h2 {
+      font-size: 1.55rem;
+    }
+  
+    .sobre-conteudo p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+  }

@@ -1,0 +1,358 @@
+/* ==========================================================================
+   Variáveis locais do modal
+   ========================================================================== */
+   :root {
+    --modal-green: #0b6e35;
+    --modal-primary: #16a34a;
+    --modal-yellow: #facc15;
+    --modal-danger: #ef4444;
+    --modal-surface: #ffffff;
+    --modal-surface-muted: #f8f8f8;
+    --modal-surface-removed: #ececec;
+    --modal-border: #e5e7eb;
+    --modal-text: #111827;
+    --modal-text-muted: #4b5563;
+    --modal-text-subtle: #6b7280;
+    --modal-radius-card: 20px;
+    --modal-radius-item: 12px;
+  }
+  
+  /* ==========================================================================
+     Overlay e contentor principal
+     ========================================================================== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(17, 24, 39, 0.55);
+  }
+  
+  .modal {
+    display: flex;
+    flex-direction: column;
+    width: min(820px, 100%);
+    max-height: 92dvh;
+    overflow: hidden;
+    border-radius: var(--modal-radius-card);
+    background: var(--modal-surface);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  }
+  
+  /* ==========================================================================
+     Cabeçalho hero
+     ========================================================================== */
+  .modal-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 24px 28px;
+    background: var(--modal-green);
+  }
+  
+  .modal-hero__meta {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  
+  .modal-hero__badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--modal-yellow);
+    color: var(--modal-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  
+  .modal-hero__categoria {
+    color: var(--modal-surface);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+  
+  .modal-hero__fechar {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--modal-yellow);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+  
+  .modal-hero__img {
+    width: min(260px, 60vw);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+  }
+  
+  /* ==========================================================================
+     Corpo, resumo e abas do combo
+     ========================================================================== */
+  .modal-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px 28px 28px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .modal-titulo-bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+  
+  .modal-titulo-bloco h2 {
+    color: var(--modal-text);
+    font-size: 1.75rem;
+    font-weight: 800;
+  }
+  
+  .modal-subtitulo {
+    color: var(--modal-text-muted);
+    font-size: 0.95rem;
+  }
+  
+  .modal-kcal {
+    color: var(--modal-primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  
+  .abas-pratos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .abas-pratos button {
+    padding: 7px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 999px;
+    background: var(--modal-surface);
+    color: #374151;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .abas-pratos button.ativo {
+    border-color: var(--modal-primary);
+    background: var(--modal-primary);
+    color: var(--modal-surface);
+  }
+  
+  /* ==========================================================================
+     Lista e item de ingrediente
+     ========================================================================== */
+  .lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .ingrediente-item {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) minmax(120px, auto);
+    align-items: center;
+    gap: 16px;
+    padding: 12px 18px;
+    border-radius: var(--modal-radius-item);
+    background: var(--modal-surface-muted);
+    transition: background-color 0.2s ease;
+  }
+  
+  .ingrediente-imagem {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    transition: filter 0.2s ease, opacity 0.2s ease;
+  }
+  
+  .ingrediente-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .ingrediente-nome {
+    color: var(--modal-text);
+    font-size: 0.98rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+  }
+  
+  .ingrediente-qtd {
+    color: #374151;
+    font-size: 0.85rem;
+  }
+  
+  .ingrediente-kcal {
+    color: var(--modal-text-subtle);
+    font-size: 0.78rem;
+  }
+  
+  .ingrediente-acao {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  
+  .acao-texto {
+    color: var(--modal-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  
+  .acao-checkbox {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--modal-primary);
+    border-radius: 8px;
+    background: var(--modal-surface);
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+  
+  .acao-checkbox:checked {
+    border-color: var(--modal-danger);
+    background: var(--modal-surface);
+  }
+  
+  .acao-checkbox:checked::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--modal-danger);
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+  
+  .acao-checkbox:disabled {
+    border-color: #d1d5db;
+    background: #f3f4f6;
+    cursor: not-allowed;
+  }
+  
+  /* Estados de ingrediente */
+  .ingrediente-item.removido {
+    background: var(--modal-surface-removed);
+  }
+  
+  .ingrediente-item.removido .ingrediente-imagem {
+    opacity: 0.55;
+    filter: grayscale(100%);
+  }
+  
+  .ingrediente-item.removido .ingrediente-nome,
+  .ingrediente-item.removido .ingrediente-qtd,
+  .ingrediente-item.removido .ingrediente-kcal {
+    color: #9ca3af;
+    text-decoration: line-through;
+  }
+  
+  .ingrediente-item.removido .acao-texto {
+    color: var(--modal-danger);
+  }
+  
+  .ingrediente-item.obrigatorio .acao-texto {
+    color: var(--modal-text-subtle);
+  }
+  
+  /* ==========================================================================
+     Rodapé
+     ========================================================================== */
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 14px 28px;
+    border-top: 1px solid var(--modal-border);
+    background: var(--modal-surface);
+  }
+  
+  /* ==========================================================================
+     Responsividade
+     ========================================================================== */
+  @media (min-width: 1200px) {
+    .modal {
+      width: min(680px, 100%);
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .modal-overlay {
+      align-items: flex-end;
+      padding: 0;
+    }
+  
+    .modal {
+      max-height: 94dvh;
+      border-radius: var(--modal-radius-card) var(--modal-radius-card) 0 0;
+    }
+  
+    .modal-hero {
+      padding: 18px 16px 22px;
+    }
+  
+    .modal-hero__img {
+      width: min(190px, 50vw);
+    }
+  
+    .modal-body {
+      gap: 14px;
+      padding: 18px 16px 22px;
+    }
+  
+    .modal-titulo-bloco h2 {
+      font-size: 1.4rem;
+    }
+  
+    .modal-footer {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+  
+    .ingrediente-item {
+        grid-template-columns: 48px minmax(0, 1fr) auto;
+        gap: 12px;
+        padding: 10px 12px;
+      }
+  
+      .ingrediente-imagem {
+        width: 48px;
+        height: 48px;
+      }
+  }

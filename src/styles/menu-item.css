@@ -1,0 +1,232 @@
+/* CARD DO MENU ITEM */
+.menu-item-card {
+    padding: 18px;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  }
+  
+  .menu-item-card--ativo {
+    background-color: #0b6e35;
+    color: #ffffff;
+  }
+  
+  .menu-item {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+  }
+  
+  .menu-item-topo {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  
+  .menu-item-img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+  }
+  
+  /* Badges na horizontal */
+  .menu-item-selos--horizontal {
+    position: static;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  
+  .menu-item-selos--horizontal .selo {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    gap: 5px;
+  }
+  
+  .menu-item-corpo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  
+  .menu-item-titulo {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1f2937;
+  }
+  
+  .menu-item-card--ativo .menu-item-titulo {
+    color: #facc15;
+  }
+  
+  .menu-item-preco {
+    display: flex;
+    align-items: flex-start;
+    gap: 3px;
+    font-weight: 800;
+    color: #111827;
+    line-height: 1;
+  }
+  
+  .menu-item-card--ativo .menu-item-preco {
+    color: #ffffff;
+  }
+  
+  .menu-item-preco .moeda {
+    font-size: 1.05rem;
+    margin-top: 4px;
+  }
+  
+  .menu-item-preco .reais {
+    font-size: 2.35rem;
+    letter-spacing: -0.03em;
+  }
+  
+  .menu-item-preco .centavos {
+    font-size: 1.15rem;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  
+  .menu-item-descricao {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: #4b5563;
+  }
+  
+  .menu-item-card--ativo .menu-item-descricao {
+    color: rgba(255, 255, 255, 0.92);
+  }
+  
+  .menu-item-check {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid #16a34a;
+    color: #16a34a;
+    font-size: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  
+  .menu-item-card--ativo .menu-item-check {
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+  
+  .menu-item-combo {
+    font-size: 0.82rem;
+    color: #4b5563;
+  }
+  
+  .menu-item-card--ativo .menu-item-combo {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  
+  .menu-item-combo ul {
+    margin: 4px 0 0 16px;
+  }
+  
+  /* AÇÕES EMPILHADAS */
+  .menu-item-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+  }
+  
+  .menu-item-btn-add {
+    width: 100%;
+    background-color: #16a34a;
+    border-color: #16a34a;
+    color: #ffffff;
+  }
+  
+  .menu-item-btn-add.is-ativo {
+    background-color: #ef4444;
+    border-color: #ef4444;
+  }
+  
+  .menu-item-btn-ingredientes {
+    width: 100%;
+    background-color: transparent;
+    border: 1.5px solid #16a34a;
+    color: #16a34a;
+  }
+  
+  .menu-item-card--ativo .menu-item-btn-ingredientes {
+    border-color: rgba(255, 255, 255, 0.75);
+    color: #ffffff;
+  }
+
+  @media (max-width: 768px) {
+    .menu-item-img {
+      height: 220px;
+    }
+  }
+
+  /* CARD DO MENU ITEM */
+.card.menu-item-card {
+    padding: 18px;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  }
+  
+  .card.menu-item-card.menu-item-card--ativo,
+  .menu-item-card--ativo {
+    background-color: #0b6e35;
+    color: #ffffff;
+  }
+  
+  /* Fallback caso a classe .ativo esteja no .menu-item */
+  .card:has(.menu-item.ativo) {
+    background-color: #0b6e35;
+    color: #ffffff;
+  }
+  
+  .card.menu-item-card--ativo .menu-item-titulo,
+  .menu-item-card--ativo .menu-item-titulo {
+    color: #facc15;
+  }
+  
+  .card.menu-item-card--ativo .menu-item-preco,
+  .menu-item-card--ativo .menu-item-preco {
+    color: #ffffff;
+  }
+  
+  .card.menu-item-card--ativo .menu-item-descricao,
+  .menu-item-card--ativo .menu-item-descricao {
+    color: rgba(255, 255, 255, 0.92);
+  }
+  
+  .card.menu-item-card--ativo .menu-item-check,
+  .menu-item-card--ativo .menu-item-check {
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+  
+  .card.menu-item-card--ativo .menu-item-combo,
+  .menu-item-card--ativo .menu-item-combo {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  
+  .card.menu-item-card--ativo .menu-item-btn-ingredientes,
+  .menu-item-card--ativo .menu-item-btn-ingredientes {
+    border-color: rgba(255, 255, 255, 0.75);
+    color: #ffffff;
+  }

@@ -1,50 +1,96 @@
-
 import sacolaIcon from "../../assets/bolsa-de-compras.png";
 import loginIcon from "../../assets/usuario-login.png";
 import { useState } from "react";
 import PedidoPage from "../../pages/Pedido";
 import { usePedido } from "../../hooks/usePedido";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useUsuario } from "../../hooks/useUsuario";
+import "../../styles/header.css";
 
 export default function Header() {
   const [cartOpen, setCartOpen] = useState(false);
   const { usuario } = useUsuario();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   const { pedido } = usePedido();
   const quantidadeItens = pedido?.getItens().length ?? 0;
 
+  function irParaSecao(id: string) {
+    if (pathname !== "/") {
+      navigate("/");
+      setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      }, 80);
+      return;
+    }
+
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  }
+
   return (
-    <div className="header">
-      <img src="/Logotipo-restaurante-cor.png" alt="Logotipo" />
-
-      <nav className="navbar">
-        <a href="#">Cardápio</a>
-        <a href="#">Sobre</a>
-        <a href="#">Contato</a>
-      </nav>
-
-      <NavLink to={usuario ? "/usuario" : "/login"}>
-        <button className="user-login">
-          <img src={loginIcon} alt="Usuário" />
-        </button>
+    <header className="header">
+      <NavLink to="/" className="header-logo" aria-label="Ir para o início">
+        <img src="/Logotipo-restaurante-cor.png" alt="Logotipo" />
       </NavLink>
 
-      <button
-        className="shopping-cart"
-        onClick={() => setCartOpen(true)}
-      >
-        <img src={sacolaIcon} alt="Carrinho" />
+      <nav className="navbar">
+        <a
+          href="/#cardapio"
+          onClick={(e) => {
+            e.preventDefault();
+            irParaSecao("cardapio");
+          }}
+        >
+          Cardápio
+        </a>
+        <a
+          href="/#sobre"
+          onClick={(e) => {
+            e.preventDefault();
+            irParaSecao("sobre");
+          }}
+        >
+          Sobre
+        </a>
+        <a
+          href="/#contato"
+          onClick={(e) => {
+            e.preventDefault();
+            irParaSecao("contato");
+          }}
+        >
+          Contato
+        </a>
+      </nav>
 
-        {quantidadeItens > 0 && (
-          <span className="cart-badge">{quantidadeItens}</span>
-        )}
-      </button>
+      <div className="header-acoes">
+        <NavLink
+          to={usuario ? "/usuario" : "/login"}
+          className="user-login"
+          aria-label={usuario ? "Perfil do usuário" : "Entrar"}
+        >
+          <img src={loginIcon} alt="Usuário" />
+        </NavLink>
+
+        <button
+          type="button"
+          className="shopping-cart"
+          onClick={() => setCartOpen(true)}
+          aria-label="Abrir carrinho"
+        >
+          <img src={sacolaIcon} alt="Carrinho" />
+
+          {quantidadeItens > 0 && (
+            <span className="cart-badge">{quantidadeItens}</span>
+          )}
+        </button>
+      </div>
 
       <PedidoPage
         isOpen={cartOpen}
         onClose={() => setCartOpen(false)}
       />
-    </div>
+    </header>
   );
 }

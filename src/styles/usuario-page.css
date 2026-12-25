@@ -1,0 +1,352 @@
+.usuario-page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 24px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .usuario-page > h2 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.02em;
+  }
+  
+  .usuario-page > p {
+    margin-top: -12px;
+    margin-bottom: 4px;
+    font-size: 0.98rem;
+    color: #4b5563;
+  }
+  
+  /* Cards seguindo o padrão dos cards do menu */
+  .usuario-page .card {
+    padding: 22px 24px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .usuario-page .card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111827;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  
+  .usuario-page .card p {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #374151;
+  }
+  
+/* Pedido em andamento (mais leve, alinhado aos cards) */
+.pedido-atual {
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: #f8fafc;
+    color: #111827;
+    border: 1px solid #d1fae5;
+    border-left: 4px solid #16a34a;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .pedido-atual .historico-header strong,
+  .pedido-atual .historico-resumo p,
+  .pedido-atual > strong {
+    color: #111827;
+  }
+  
+  .pedido-atual .pedido-data {
+    color: #6b7280;
+  }
+  
+  .pedido-atual .historico-resumo {
+    border-top-color: #e5e7eb;
+  }
+  
+  .pedido-atual .status-ABERTO,
+  .pedido-atual .status-PREPARANDO,
+  .pedido-atual .status-EM_ROTA {
+    background: #dcfce7;
+    color: #166534;
+  }
+  
+  /* Cabeçalho e metadados de pedido */
+  .historico-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .pedido-data {
+    margin-top: 4px;
+    font-size: 0.82rem;
+    color: #6b7280;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  /* Badges de status */
+  .pedido-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  
+  .status-ABERTO {
+    background: #fef9c3;
+    color: #854d0e;
+  }
+  
+  .status-PREPARANDO {
+    background: #ffedd5;
+    color: #9a3412;
+  }
+  
+  .status-EM_ROTA {
+    background: #dcfce7;
+    color: #166534;
+  }
+  
+  .pedido-atual .status-ABERTO,
+  .pedido-atual .status-PREPARANDO,
+  .pedido-atual .status-EM_ROTA {
+    background: #facc15;
+    color: #14532d;
+  }
+  
+  .status-FINALIZADO {
+    background: #dcfce7;
+    color: #16a34a;
+  }
+  
+  .status-CANCELADO {
+    background: #fee2e2;
+    color: #dc2626;
+  }
+  
+  /* Lista e resumo do histórico */
+  .historico-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .historico-item {
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .historico-resumo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 4px;
+    border-top: 1px dashed #e5e7eb;
+  }
+  
+  .pedido-atual .historico-resumo {
+    border-top-color: rgba(255, 255, 255, 0.25);
+  }
+  
+  .historico-resumo p {
+    font-size: 0.88rem;
+  }
+  
+  /* Ações inferiores e links estilizados como botão */
+  .usuario-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  
+  .usuario-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  
+  .usuario-link-btn--secondary {
+    background: transparent;
+    color: #16a34a;
+    border: 1.5px solid #16a34a;
+  }
+  
+  .usuario-link-btn--secondary:hover {
+    background: #f0fdf4;
+  }
+  
+  .usuario-btn-sair {
+    background-color: #ef4444;
+    border-color: #ef4444;
+    color: #ffffff;
+  }
+  
+  .usuario-btn-sair:hover {
+    background-color: #dc2626;
+    border-color: #dc2626;
+  }
+  
+  @media (max-width: 640px) {
+    .usuario-page {
+      padding: 28px 16px 56px;
+    }
+  
+    .usuario-page .card {
+      padding: 18px;
+      border-radius: 16px;
+    }
+  
+    .usuario-acoes {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  
+    .usuario-link-btn,
+    .usuario-acoes button {
+      width: 100%;
+    }
+  }
+
+  .pedidos-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  
+  .pedido-card {
+    border-radius: 14px;
+    padding: 16px 18px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .pedido-card--ativo {
+    
+    border-color: #bbf7d0;
+    border-left: 4px solid #16a34a;
+  }
+  
+  .pedido-card--historico {
+    background: #fafafa;
+  }
+  
+  .pedido-card__topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  
+  .pedido-card__identidade {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .pedido-card__id {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #111827;
+  }
+  
+  .pedido-card__data {
+    font-size: 0.82rem;
+    color: #6b7280;
+  }
+  
+  .pedido-card__itens {
+    list-style: none;
+    margin: 0;
+    padding: 10px 0;
+    border-top: 1px solid rgba(17, 24, 39, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .pedido-card__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 1rem;
+    color: #1f2937;
+  }
+  
+  .pedido-card__item-nome {
+    font-weight: 400;
+  }
+  
+  .pedido-card__item-obs {
+    font-size: 0.82rem;
+    color: #4b5563;
+    padding-left: 10px;
+    border-left: 2px solid #d1d5db;
+  }
+  
+  .pedido-card__rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .pedido-card__horarios {
+    display: flex;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: #6b7280;
+  }
+  
+  .pedido-card__total {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #111827;
+  }
+  
+  .pedido-card--ativo .pedido-card__total {
+    color: #15803d;
+  }
+  
+  .usuario-vazio {
+    font-size: 0.9rem;
+    color: #6b7280;
+  }

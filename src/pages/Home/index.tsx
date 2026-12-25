@@ -1,6 +1,4 @@
-import Button from "../../components/Button";
 import { Prato } from "../../domain/entities/Prato";
-import MenuItem from "../../components/MenuItem";
 import { cardapio } from "../../data/cardapio";
 import { usePedido } from "../../hooks/usePedido";
 import Header from "../../components/Header";
@@ -10,6 +8,12 @@ import { ItemPedido } from "../../domain/entities/ItemPedido";
 import { CategoriaPrato } from "../../domain/enums/CategoriaPrato";
 import CategoryFilter from "../../components/CategoryFilter";
 import FlowTicker from "../../components/FlowTicker";
+import SobreSection from "../../components/SobreSection";
+import ContatoSection from "../../components/ContatoSection";
+import Footer from "../../components/Footer";
+import HeroSection from "../../components/HeroSection";
+import MenuCarousel from "../../components/MenuCarousel";
+import "../../styles/index.css"
 
 export default function Home() {
   const {
@@ -62,34 +66,34 @@ export default function Home() {
     <>
       <Header />
 
-      <section>
-        <h1>Comida saudável para sua rotina</h1>
-        <p>Escolha, peça e aproveite sem complicação.</p>
-        <Button>Ver cardápio</Button>
-      </section>
+<main className="home-main">
+  <HeroSection />
 
-      <FlowTicker />
+  <FlowTicker />
 
-      <section>
-        <h2>Cardápio</h2>
+  <section id="cardapio" className="cardapio-section">
+    <h2 className="cardapio-titulo">Explore o cardápio</h2>
 
-        <CategoryFilter
-          categoriaAtiva={categoriaSelecionada}
-          onSelecionar={setCategoriaSelecionada}
-        />
+    <CategoryFilter
+      categoriaAtiva={categoriaSelecionada}
+      onSelecionar={setCategoriaSelecionada}
+    />
 
-        {cardapioFiltrado.map((prato) => (
-          <MenuItem
-            key={prato.getId()}
-            prato={prato}
-            rankingVendas={rankingVendas}
-            onAdd={handleAddPrato}
-            onVerIngredientes={handleVerIngredientes}
-            ativo={pratoJaNoCarrinho(prato)}
-            quantidade={quantidadeNoCarrinho(prato)}
-          />
-        ))}
-      </section>
+    <MenuCarousel
+      itens={cardapioFiltrado}
+      rankingVendas={rankingVendas}
+      onAdd={handleAddPrato}
+      onVerIngredientes={handleVerIngredientes}
+      pratoJaNoCarrinho={pratoJaNoCarrinho}
+      quantidadeNoCarrinho={quantidadeNoCarrinho}
+    />
+  </section>
+
+  <SobreSection />
+  <ContatoSection />
+</main>
+
+<Footer />
 
       {modalAberto && pratoSelecionado && (
         <IngredientesModal

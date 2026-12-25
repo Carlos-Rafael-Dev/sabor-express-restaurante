@@ -8,13 +8,20 @@ export default function EnderecoPage() {
   const { usuario, definirEndereco } = useUsuario();
   const navigate = useNavigate();
   const location = useLocation();
- 
 
   if (!usuario) {
-    return <p>Você precisa estar logado para cadastrar um endereço.</p>;
+    return (
+      <section className="endereco-page">
+        <div className="endereco-card">
+          <p className="endereco-aviso">
+            Você precisa estar logado para cadastrar um endereço.
+          </p>
+        </div>
+      </section>
+    );
   }
 
-  const enderecoAtual = usuario?.getEndereco();
+  const enderecoAtual = usuario.getEndereco();
 
   const [rua, setRua] = useState(enderecoAtual?.getRua() ?? "");
   const [numero, setNumero] = useState(enderecoAtual?.getNumero() ?? "");
@@ -35,7 +42,8 @@ export default function EnderecoPage() {
     return true;
   }
 
-  function salvar() {
+  function salvar(e: React.FormEvent) {
+    e.preventDefault();
     if (!validarCampos()) return;
 
     const novoEndereco = new Endereco(
@@ -48,8 +56,9 @@ export default function EnderecoPage() {
     definirEndereco(novoEndereco);
 
     if (modo === "cadastro") {
-      setTimeout (() => {navigate("/checkout", { replace: true });
-    }, 0);
+      setTimeout(() => {
+        navigate("/checkout", { replace: true });
+      }, 0);
       return;
     }
 
@@ -57,41 +66,63 @@ export default function EnderecoPage() {
   }
 
   return (
-    <section>
-      <h2>Endereço de entrega</h2>
+    <section className="endereco-page">
+      <form className="endereco-card" onSubmit={salvar} noValidate>
+        <header className="endereco-header">
+          <h1>Estamos quase lá</h1>
+          <p>Informe o endereço de entrega em João Pessoa-PB</p>
+        </header>
 
-      <input
-        placeholder="Rua"
-        value={rua}
-        onChange={(e) => setRua(e.target.value)}
-      />
-      <input
-        placeholder="Número"
-        value={numero}
-        onChange={(e) => setNumero(e.target.value)}
-      />
-      <input
-        placeholder="Bairro"
-        value={bairro}
-        onChange={(e) => setBairro(e.target.value)}
-      />
-      <input
-        placeholder="Complemento"
-        value={complemento}
-        onChange={(e) => setComplemento(e.target.value)}
-      />
+        <div className="endereco-campos">
+          <input
+            type="text"
+            className="endereco-input"
+            placeholder="Rua"
+            value={rua}
+            onChange={(e) => setRua(e.target.value)}
+          />
 
-      {erro && <p className="erro-texto">{erro}</p>}
+          <input
+            type="text"
+            className="endereco-input"
+            placeholder="Número"
+            value={numero}
+            onChange={(e) => setNumero(e.target.value)}
+          />
 
-      <div className="acoes-endereco">
-        <Button variant="secondary" onClick={() => navigate(-1)}>
-          Voltar
-        </Button>
+          <input
+            type="text"
+            className="endereco-input"
+            placeholder="Complemento"
+            value={complemento}
+            onChange={(e) => setComplemento(e.target.value)}
+          />
 
-        <Button onClick={salvar}>
-          {modo === "cadastro" ? "Salvar e continuar" : "Salvar endereço"}
-        </Button>
-      </div>
+          <input
+            type="text"
+            className="endereco-input"
+            placeholder="Bairro"
+            value={bairro}
+            onChange={(e) => setBairro(e.target.value)}
+          />
+        </div>
+
+        {erro && <p className="endereco-erro">{erro}</p>}
+
+        <div className="acoes-endereco">
+          <Button type="submit" className="endereco-submit">
+            {modo === "cadastro" ? "Continuar" : "Salvar endereço"}
+          </Button>
+
+          <button
+            type="button"
+            className="endereco-voltar"
+            onClick={() => navigate(-1)}
+          >
+            ← voltar
+          </button>
+        </div>
+      </form>
     </section>
   );
 }

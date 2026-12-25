@@ -1,0 +1,69 @@
+/* PERFIL USUÁRIO */
+.historico-lista {
+    list-style: none;
+    padding: 0;
+    margin-top: 16px;
+  }
+  
+  .historico-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #eeeeee;
+  }
+  
+  .historico-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  
+  .pedido-data {
+    font-size: 12px;
+    color: #666666;
+  }
+  
+  .historico-resumo {
+    margin: 8px 0;
+  }
+  
+  .usuario-acoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  
+  .pedido-status {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  /* ADMIN */
+  .filtro-botoes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .filtro-botoes button {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #dddddd;
+    cursor: pointer;
+    background: #f5f5f5;
+  }
+  
+  .filtro-botoes button.ativo {
+    background: #111111;
+    color: #ffffff;
+    border-color: #111111;
+  }
+  
+  .lista-cards-pedidos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  
+  

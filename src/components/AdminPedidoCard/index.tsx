@@ -1,5 +1,6 @@
 import { StatusDropdown } from "../StatusDropdown";
 import { Pedido } from "../../domain/entities/Pedido";
+import "../../styles/admin-pedido-card.css";
 
 type Props = {
   pedido: Pedido;
@@ -7,33 +8,39 @@ type Props = {
 };
 
 const STATUS_CONFIG = {
-  ABERTO: { label: "Pendente", color: "#ff4d4f" },
-  PREPARANDO: { label: "Pendente", color: "#ff4d4f" },
-  EM_ROTA: { label: "Pendente", color: "#ff4d4f" },
-  FINALIZADO: { label: "Concluído", color: "#00b894" },
-  CANCELADO: { label: "Cancelado", color: "#2d3436" },
-};
+  ABERTO: { label: "Pendente", color: "#ef4444" },
+  PREPARANDO: { label: "Pendente", color: "#ef4444" },
+  EM_ROTA: { label: "Pendente", color: "#ef4444" },
+  FINALIZADO: { label: "Concluído", color: "#15803d" },
+  CANCELADO: { label: "Cancelado", color: "#374151" },
+} as const;
 
 export default function AdminPedidoCard({ pedido, index }: Props) {
   const status = pedido.getStatus();
   const config = STATUS_CONFIG[status as keyof typeof STATUS_CONFIG];
-
   const isLocked = ["FINALIZADO", "CANCELADO"].includes(status);
 
+  const codigoPedido =
+    typeof index === "number"
+      ? `#${String(index + 1).padStart(2, "0")}`
+      : `#${pedido.getId().slice(0, 8).toUpperCase()}`;
+
+  const totalFormatado = `R$ ${pedido.calcularTotal().toFixed(2).replace(".", ",")}`;
+
   return (
-    <div className="admin-pedido-card">
+    <article className="admin-pedido-card">
       {/* HEADER */}
       <div className="card-header">
-        <strong className="pedido-numero">
-          #{pedido.getId().slice(0,8).toUpperCase()}
+        <strong className="pedido-numero" title={pedido.getId()}>
+          {codigoPedido}
         </strong>
 
         {isLocked ? (
           <span
-            className="pedido-status"
+            className={`pedido-status status-${status}`}
             style={{ color: config?.color }}
           >
-            {config?.label}
+            {config?.label ?? pedido.getStatusLabel()}
           </span>
         ) : (
           <div className="status-dropdown-wrapper">
@@ -42,24 +49,24 @@ export default function AdminPedidoCard({ pedido, index }: Props) {
         )}
       </div>
 
-      {/* CLIENTE */}
-      <div className="card-linha">
-        <span className="icon">👤</span>
-        <span>{pedido.getNomeUsuario()}</span>
-      </div>
+      {/* DADOS */}
+      <div className="card-linhas">
+        <div className="card-linha">
+          <span className="icon" aria-hidden="true">👤</span>
+          <span>{pedido.getNomeUsuario()}</span>
+        </div>
 
-      {/* DATA */}
-      <div className="card-linha">
-        <span className="icon">📅</span>
-        <span>{pedido.getDataInicialFormatada()}</span>
-      </div>
+        <div className="card-linha">
+          <span className="icon" aria-hidden="true">📅</span>
+          <span>{pedido.getDataInicialFormatada()}</span>
+        </div>
 
-      {/* HORÁRIOS */}
-      <div className="card-linha">
-        <span className="icon">⏱</span>
-        <span>{pedido.getHorarioInicial()}</span>
-        <span className="separador-hora">—</span>
-        <span>{pedido.getHorarioFinal() ?? "-"}</span>
+        <div className="card-linha">
+          <span className="icon" aria-hidden="true">⏱</span>
+          <span>{pedido.getHorarioInicial()}</span>
+          <span className="separador-hora">—</span>
+          <span>{pedido.getHorarioFinal() ?? "-"}</span>
+        </div>
       </div>
 
       {/* DIVISOR TRACEJADO */}
@@ -67,8 +74,8 @@ export default function AdminPedidoCard({ pedido, index }: Props) {
 
       {/* TOTAL */}
       <div className="card-footer">
-        <strong>R$ {pedido.calcularTotal().toFixed(2)}</strong>
+        <strong>{totalFormatado}</strong>
       </div>
-    </div>
+    </article>
   );
 }

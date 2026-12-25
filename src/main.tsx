@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles/global.css";
+import "./styles/index.css";
 import { PedidoProvider } from "./context/PedidoProvider.tsx";
 import { UsuarioProvider } from "./context/UsuarioProvider.tsx";
 import { AppRoutes } from "./routes/AppRoutes.tsx";

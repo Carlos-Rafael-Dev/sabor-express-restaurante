@@ -11,49 +11,44 @@ export default function IngredienteItem({ ingrediente, onToggle }: Props) {
 
   if (!base) return null;
 
-  const isObrigatorio = ingrediente.obrigatorio;
-  const isRemovido = !ingrediente.selecionado && !ingrediente.obrigatorio;
+  const isObrigatorio = Boolean(ingrediente.obrigatorio);
+  const selecionado = ingrediente.selecionado ?? true;
+  const isRemovido = !selecionado && !isObrigatorio;
+  const kcal = Math.round((ingrediente.quantidade * base.kcalPor100g) / 100);
 
   return (
-    <div className={`ingrediente-item ${isRemovido ? "removido" : ""}`}>
-      <img className="ingrediente-imagem" src={base.imagem} alt={base.nome} />
+    <div
+      className={`ingrediente-item ${isRemovido ? "removido" : ""} ${
+        isObrigatorio ? "obrigatorio" : ""
+      }`}
+    >
+      <img
+        className="ingrediente-imagem"
+        src={base.imagem}
+        alt={base.nome}
+      />
 
       <div className="ingrediente-info">
-        <strong
-          style={{
-            textDecoration: ingrediente.selecionado ? "none" : "line-through",
-            opacity: ingrediente.selecionado ? 1 : 0.6,
-          }}
-        >
-          {base.nome}
-        </strong>
+        <strong className="ingrediente-nome">{base.nome}</strong>
+        <span className="ingrediente-qtd">{ingrediente.quantidade} gramas</span>
+        <span className="ingrediente-kcal">{kcal} kcal</span>
+      </div>
 
-        <span
-          style={{
-            textDecoration: ingrediente.selecionado ? "none" : "line-through",
-            opacity: ingrediente.selecionado ? 1 : 0.6,
-          }}
-        >
-          {ingrediente.quantidade} g
+      <label className="ingrediente-acao">
+        <span className="acao-texto">
+          {isObrigatorio ? "Obrigatório" : isRemovido ? "Removido" : "Remover"}
         </span>
-      </div>
 
-      <span className="kcal">
-        🔥 {(ingrediente.quantidade * base.kcalPor100g) / 100} kcal
-      </span>
-
-      <div className="check-selecao">
-        {isObrigatorio && <span className="tag obrigatorio">Obrigatório</span>}
-
-        {isRemovido && <span className="tag removido">Removido</span>}
-
-        <input
-          type="checkbox"
-          checked={ingrediente.selecionado ?? true}
-          disabled={ingrediente.obrigatorio}
-          onChange={onToggle}
-        />
-      </div>
+        {!isObrigatorio && (
+          <input
+            type="checkbox"
+            className="acao-checkbox"
+            checked={isRemovido}
+            onChange={onToggle}
+            aria-label={`Remover ${base.nome}`}
+          />
+        )}
+      </label>
     </div>
   );
 }

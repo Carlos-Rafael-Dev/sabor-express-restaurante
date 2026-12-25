@@ -1,5 +1,4 @@
 import Marquee from "react-fast-marquee";
-import "../../styles/FlowTicker.css";
 
 export default function FlowTicker() {
   return (
