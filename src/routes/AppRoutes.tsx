@@ -11,6 +11,7 @@ import AdminPedidosPage from "../pages/admin/AdminPedidosPage";
 import AdminSenhaPage from "../pages/admin/AdminSenhaPage";
 import { RotaAdmin } from "./RotaAdmin";
 import AdminCatalogoPage from "../pages/admin/AdminCatalogoPage";
+import AdminDashboardPage from "../pages/admin/AdminDashboardPage";
 
 export function AppRoutes() {
   return (
@@ -66,6 +67,13 @@ export function AppRoutes() {
           </RotaAdmin>
         }
       />
+
+      <Route 
+      path="/admin/dashboard" 
+      element={
+      <RotaAdmin>
+      <AdminDashboardPage />
+      </RotaAdmin>} />
     </Routes>
   );
 }

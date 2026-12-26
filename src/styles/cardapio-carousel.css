@@ -1,150 +1,176 @@
 .cardapio-section {
-    padding: 40px 64px;
-    margin-bottom: 94px;
+  padding: 40px 64px;
+  margin-bottom: 94px;
+}
+
+.cardapio-titulo {
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.carousel-wrapper {
+  max-width: 1120px;
+  margin: 20px auto 0;
+}
+
+.carousel-viewport {
+  position: relative;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  scroll-behavior: smooth;
+  padding: 8px 4px 18px;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-slide {
+  flex: 0 0 calc((100% - 32px) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+  display: flex;
+}
+
+.carousel-slide > * {
+  width: 100%;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: 1.6rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.carousel-arrow--prev {
+  left: -56px;
+}
+
+.carousel-arrow--next {
+  right: -56px;
+}
+
+.carousel-arrow:hover:not(:disabled) {
+  border-color: #16a34a;
+  color: #16a34a;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.carousel-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.carousel-arrow:focus-visible,
+.carousel-dot:focus-visible {
+  outline: 2px solid #16a34a;
+  outline-offset: 2px;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+/* Área de toque maior que o ponto visível */
+.carousel-dot {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.carousel-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.carousel-dot.is-active::before {
+  width: 22px;
+  background: #16a34a;
+}
+
+@media (max-width: 1024px) {
+  .carousel-slide {
+    flex-basis: calc((100% - 16px) / 2);
   }
-  
-  .cardapio-titulo {
-    text-align: center;
-    font-size: 1.75rem;
-    font-weight: 600;
-    margin-bottom: 16px;
+
+  .carousel-arrow--prev {
+    left: 6px;
   }
-  
+
+  .carousel-arrow--next {
+    right: 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cardapio-section {
+    padding: 32px 16px;
+  }
+
   .carousel-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-    max-width: 1120px;
-    margin: 20px auto 0;
+    margin-top: 12px;
   }
-  
+
+  /* Lista vertical */
   .carousel-track {
-    display: flex;
-    gap: 16px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    padding: 8px 4px 18px;
-    width: 100%;
-    scrollbar-width: none;
+    flex-direction: column;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    padding: 4px 0 0;
   }
-  
-  .carousel-track::-webkit-scrollbar {
+
+  .carousel-slide {
+    flex: none;
+    width: 100%;
+  }
+
+  .carousel-arrow,
+  .carousel-dots {
     display: none;
   }
-  
-  .carousel-slide {
-    flex: 0 0 calc((100% - 32px) / 3);
-    scroll-snap-align: start;
-    display: flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    scroll-behavior: auto;
   }
-  
-  .carousel-slide > * {
-    width: 100%;
-  }
-  
-  .carousel-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-65%);
-    z-index: 3;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: 1.5px solid #cbd5e1;
-    background: #ffffff;
-    color: #475569;
-    font-size: 1.6rem;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-  }
-  
-  .carousel-arrow--prev {
-    left: -56px;
-  }
-  
-  .carousel-arrow--next {
-    right: -56px;
-  }
-  
-  .carousel-arrow:hover {
-    border-color: #16a34a;
-    color: #16a34a;
-    transform: translateY(-65%) scale(1.06);
-  }
-  
-  .carousel-dots {
-    position: absolute;
-    bottom: -14px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 6px;
-    background: #e5e7eb;
-    padding: 4px 8px;
-    border-radius: 999px;
-  }
-  
-  .carousel-dot {
-    width: 10px;
-    height: 6px;
-    border: none;
-    border-radius: 999px;
-    background: #9ca3af;
-    cursor: pointer;
-    transition: background-color 0.2s ease, width 0.2s ease;
-  }
-  
-  .carousel-dot.is-active {
-    background: #4b5563;
-    width: 18px;
-  }
-  
-  @media (max-width: 1024px) {
-    .carousel-slide {
-      flex: 0 0 calc((100% - 16px) / 2);
-    }
-  
-    .carousel-arrow--prev {
-      left: 6px;
-    }
-  
-    .carousel-arrow--next {
-      right: 6px;
-    }
-  }
-  
-  @media (max-width: 768px) {
-    .cardapio-section {
-      padding: 32px 16px;
-    }
-  
-    .carousel-wrapper {
-      display: block;
-      margin-top: 12px;
-    }
-  
-    .carousel-track {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      overflow-x: visible;
-      scroll-snap-type: none;
-      padding: 4px 0 0;
-    }
-  
-    .carousel-slide {
-      flex: none;
-      width: 100%;
-    }
-  
-    .carousel-arrow,
-    .carousel-dots {
-      display: none;
-    }
-  }
+}

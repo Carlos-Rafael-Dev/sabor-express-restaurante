@@ -2,7 +2,8 @@
    Card Administrativo de Pedido
    ========================================================================== */
    .admin-pedido-card {
-    background-color: #f7b519;
+    position: relative;
+    background-color: var(--color-admin-yellow, #f7b519);
     border-radius: 10px;
     padding: 18px 20px 16px;
     color: #111827;
@@ -11,6 +12,10 @@
     gap: 12px;
     box-shadow: 0 4px 12px rgba(17, 24, 39, 0.08);
     min-width: 0;
+  }
+  
+  .admin-pedido-card:focus-within {
+    z-index: 15;
   }
   
   .admin-pedido-card .card-header {
@@ -122,10 +127,7 @@
   }
   
   /* Dropdown */
-  .status-dropdown-wrapper {
-    position: relative;
-  }
-  
+  .status-dropdown-wrapper,
   .status-dropdown {
     position: relative;
   }
@@ -135,6 +137,7 @@
     top: calc(100% + 6px);
     right: 0;
     min-width: 164px;
+    max-width: calc(100vw - 32px);
     background-color: #ffffff;
     border: 1px solid #e5e7eb;
     border-radius: 10px;
@@ -197,6 +200,17 @@
     white-space: nowrap;
   }
   
+  .card-linha--wrap {
+    align-items: flex-start;
+  }
+  
+  .card-linha--wrap span:not(.icon) {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.35;
+  }
+  
   .card-linha .icon {
     flex-shrink: 0;
     font-size: 0.92rem;
@@ -206,6 +220,84 @@
   .separador-hora {
     color: #4b5563;
     font-weight: 600;
+  }
+  
+  /* Itens do pedido */
+  .card-itens-box {
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+  
+  .card-itens-toggle {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #111827;
+    cursor: pointer;
+  }
+  
+  .card-itens-lista {
+    list-style: none;
+    margin: 0;
+    padding: 4px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .card-item-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.82rem;
+    color: #1f2937;
+  }
+  
+  .card-item-main {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+  }
+  
+  .card-item-qtd {
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  
+  .card-item-nome {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .card-item-subtotal {
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  
+  .card-item-obs {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 0.76rem;
+    color: #374151;
+  }
+  
+  .card-itens-vazio {
+    font-size: 0.8rem;
+    color: #4b5563;
   }
   
   /* Divisor e rodapé */

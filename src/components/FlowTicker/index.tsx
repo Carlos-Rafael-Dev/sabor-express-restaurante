@@ -3,11 +3,12 @@ import Marquee from "react-fast-marquee";
 export default function FlowTicker() {
   return (
     <Marquee
-      speed={70}
-      gradient={false}
-      pauseOnHover={false}
-      className="ticker-marquee"
-    >
+  speed={70}
+  gradient={false}
+  pauseOnHover={false}
+  autoFill
+  className="ticker-marquee"
+>
       <div className="ticker-row">
         <div className="texto">
           <span>1. Escolheu</span>

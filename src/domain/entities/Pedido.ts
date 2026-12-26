@@ -1,10 +1,24 @@
-//Entidade e metodos Pedido (coração do sistema)
-//Retorna vários Pratos
-//Carrinho + regras
+// Entidade e metodos Pedido (coração do sistema)
+// Retorna vários Pratos
+// Carrinho + regras
 import { StatusPedido } from "../enums/StatusPedido";
 import { ItemPedido } from "./ItemPedido";
 import type { DescricaoItem, ItemPedidoDTO } from "./ItemPedido";
 import type { Prato } from "./Prato";
+import { Endereco } from "../valueObjects/Endereco";
+
+export type FormaPagamentoPedido =
+  | "PIX"
+  | "CARTAO_CREDITO"
+  | "CARTAO_DEBITO"
+  | "DINHEIRO";
+
+export type EnderecoDTO = {
+  rua: string;
+  numero: string;
+  bairro: string;
+  complemento: string;
+};
 
 export type PedidoDTO = {
   id: string;
@@ -14,6 +28,9 @@ export type PedidoDTO = {
   status: StatusPedido;
   nomeUsuario: string;
   telefoneUsuario: string;
+  endereco?: EnderecoDTO;
+  formaPagamento?: FormaPagamentoPedido;
+  trocoPara?: string;
 };
 
 export class Pedido {
@@ -24,8 +41,17 @@ export class Pedido {
   private status: StatusPedido;
   private nomeUsuario: string;
   private telefoneUsuario: string;
+  private endereco?: Endereco;
+  private formaPagamento?: FormaPagamentoPedido;
+  private trocoPara?: string;
 
-  constructor(nomeUsuario: string, telefoneUsuario: string) {
+  constructor(
+    nomeUsuario: string,
+    telefoneUsuario: string,
+    endereco?: Endereco,
+    formaPagamento?: FormaPagamentoPedido,
+    trocoPara?: string
+  ) {
     this.id = crypto.randomUUID();
     this.dataCriacao = new Date();
     this.dataFinalizacao = undefined;
@@ -33,6 +59,9 @@ export class Pedido {
     this.status = StatusPedido.ABERTO;
     this.nomeUsuario = nomeUsuario;
     this.telefoneUsuario = telefoneUsuario;
+    this.endereco = endereco;
+    this.formaPagamento = formaPagamento;
+    this.trocoPara = trocoPara;
   }
 
   getId(): string {
@@ -45,6 +74,30 @@ export class Pedido {
 
   getTelefoneUsuario(): string {
     return this.telefoneUsuario;
+  }
+
+  getEndereco(): Endereco | undefined {
+    return this.endereco;
+  }
+
+  definirEndereco(endereco?: Endereco) {
+    this.endereco = endereco;
+  }
+
+  getFormaPagamento(): FormaPagamentoPedido | undefined {
+    return this.formaPagamento;
+  }
+
+  definirFormaPagamento(
+    formaPagamento?: FormaPagamentoPedido,
+    trocoPara?: string
+  ) {
+    this.formaPagamento = formaPagamento;
+    this.trocoPara = formaPagamento === "DINHEIRO" ? trocoPara : undefined;
+  }
+
+  getTrocoPara(): string | undefined {
+    return this.trocoPara;
   }
 
   getDataInicial() {
@@ -239,13 +292,35 @@ export class Pedido {
       status: this.status,
       nomeUsuario: this.nomeUsuario,
       telefoneUsuario: this.telefoneUsuario,
+      endereco: this.endereco
+        ? {
+            rua: this.endereco.getRua(),
+            numero: this.endereco.getNumero(),
+            bairro: this.endereco.getBairro(),
+            complemento: this.endereco.getComplemento(),
+          }
+        : undefined,
+      formaPagamento: this.formaPagamento,
+      trocoPara: this.trocoPara,
     };
   }
 
   static fromJSON(json: PedidoDTO): Pedido {
+    const endereco = json.endereco
+      ? new Endereco(
+          json.endereco.rua,
+          json.endereco.numero,
+          json.endereco.bairro,
+          json.endereco.complemento
+        )
+      : undefined;
+
     const pedido = new Pedido(
       json.nomeUsuario ?? "Cliente",
-      json.telefoneUsuario ?? ""
+      json.telefoneUsuario ?? "",
+      endereco,
+      json.formaPagamento,
+      json.trocoPara
     );
 
     pedido.id = json.id;
@@ -261,5 +336,3 @@ export class Pedido {
     return pedido;
   }
 }
-
-//Resolve lógica de carrinho

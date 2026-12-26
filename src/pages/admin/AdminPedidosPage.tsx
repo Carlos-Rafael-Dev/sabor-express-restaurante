@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
-import { Navigate, NavLink } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Navigate } from "react-router-dom";
 import { useUsuario } from "../../hooks/useUsuario";
 import { Pedido } from "../../domain/entities/Pedido";
 import { TipoUsuario } from "../../domain/enums/TipoUsuario";
+import AdminSidebar from "../../components/AdminSidebar";
 import AdminPedidoCard from "../../components/AdminPedidoCard";
 
 type FiltroStatus = "PENDENTE" | "CONCLUIDO" | "CANCELADO";
@@ -11,6 +12,23 @@ export default function AdminPedidosPage() {
   const { historicoPedidos, usuario, logout, isLoading } = useUsuario();
   const [filtroStatus, setFiltroStatus] = useState<FiltroStatus>("PENDENTE");
   const [menuAberto, setMenuAberto] = useState(false);
+  const avatarRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        avatarRef.current &&
+        !avatarRef.current.contains(event.target as Node)
+      ) {
+        setMenuAberto(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const pedidosOrdenados = useMemo(
     () =>
@@ -79,41 +97,7 @@ export default function AdminPedidosPage() {
 
   return (
     <div className="admin-shell">
-      {/* Sidebar verde */}
-      <aside className="admin-sidebar">
-        <div className="admin-sidebar__brand">
-          <img src="/Logotipo-restaurante-cor.png" alt="Sabor Express" />
-        </div>
-
-        <nav className="admin-nav" aria-label="Navegação administrativa">
-          <NavLink
-            to="/admin/dashboard"
-            className={({ isActive }) =>
-              `admin-nav__link ${isActive ? "is-active" : ""}`
-            }
-          >
-            Dashboard
-          </NavLink>
-
-          <NavLink
-            to="/admin/pedidos"
-            className={({ isActive }) =>
-              `admin-nav__link ${isActive ? "is-active" : ""}`
-            }
-          >
-            Pedidos
-          </NavLink>
-
-          <NavLink
-            to="/admin/catalogo"
-            className={({ isActive }) =>
-              `admin-nav__link ${isActive ? "is-active" : ""}`
-            }
-          >
-            Catálogo
-          </NavLink>
-        </nav>
-      </aside>
+      <AdminSidebar />
 
       {/* Área principal */}
       <div className="admin-main">
@@ -133,21 +117,23 @@ export default function AdminPedidosPage() {
               )}
             </button>
 
-            <div className="admin-avatar-wrap">
+            <div className="admin-avatar-wrap" ref={avatarRef}>
               <button
                 type="button"
                 className="admin-avatar"
                 onClick={() => setMenuAberto((prev) => !prev)}
                 aria-label="Menu do administrador"
+                aria-expanded={menuAberto}
               >
                 {iniciais}
               </button>
 
               {menuAberto && (
-                <div className="admin-avatar-menu">
+                <div className="admin-avatar-menu" role="menu">
                   <span className="admin-avatar-nome">{usuario.getNome()}</span>
                   <button
                     type="button"
+                    role="menuitem"
                     onClick={() => {
                       setMenuAberto(false);
                       logout();
@@ -161,9 +147,13 @@ export default function AdminPedidosPage() {
           </div>
         </header>
 
-        <main className="admin-content">
+        <main className="admin-pedidos-page">
           {/* Filtros em pílula centralizados */}
-          <div className="admin-filtros" role="tablist" aria-label="Status dos pedidos">
+          <div
+            className="admin-filtros"
+            role="tablist"
+            aria-label="Status dos pedidos"
+          >
             <button
               type="button"
               role="tab"

@@ -109,18 +109,24 @@ export class Prato {
   }
 
   ingredientesRemovidos(pratoOriginal: Prato): string[] {
-    
-    return pratoOriginal.getIngredientes()
-      .filter((orig) => orig && orig.selecionado)
-      .filter((orig) =>{
-        
+    return pratoOriginal
+      .getIngredientes()
+      .filter((orig) => orig && (orig.obrigatorio || (orig.selecionado ?? true)))
+      .filter((orig) => {
         const atual = this.ingredientes.find(
           (i) => i.ingredienteId === orig.ingredienteId
         );
 
-        return !atual?.selecionado;
+        const ativoAtual = atual
+          ? atual.obrigatorio || (atual.selecionado ?? true)
+          : false;
+
+        return !ativoAtual;
       })
-      .map((i) => i.ingredienteId);
+      .map(
+        (ing) =>
+          buscarIngrediente(ing.ingredienteId)?.nome ?? ing.ingredienteId
+      );
   }
 
   static fromJSON(json: PratoDTO): Prato {
@@ -131,7 +137,8 @@ export class Prato {
       json.descricao,
       Number(json.preco),
       json.categoria,
-      json.ingredientes.map((ing) => ({ ...ing }))
+      json.ingredientes.map((ing) => ({ ...ing })),
+      json.selos ?? []
     );
   }
 

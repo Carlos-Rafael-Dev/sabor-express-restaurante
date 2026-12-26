@@ -12,9 +12,6 @@ export default function Footer() {
             </a>
           </div>
         </div>
-        <div className="footer-bottom">
-          <span>🛒</span>
-        </div>
       </footer>
     );
   }

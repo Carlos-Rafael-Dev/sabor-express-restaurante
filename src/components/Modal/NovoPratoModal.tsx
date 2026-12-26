@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CategoriaPrato } from "../../domain/enums/CategoriaPrato";
 import { INGREDIENTES_BASE } from "../../data/listaDeIngredientes";
 import { Prato } from "../../domain/entities/Prato";
@@ -412,11 +412,7 @@ export function NovoPratoModal({
               return (
                 <div key={`${ing.id}-${index}`} className="npm-ing-row">
                   {ing.imagem ? (
-                    <img
-                      src={ing.imagem}
-                      alt={ing.nome}
-                      className="npm-ing-img"
-                    />
+                    <img src={ing.imagem} alt="" className="npm-ing-img" />
                   ) : (
                     <span className="npm-ing-img-placeholder" />
                   )}
@@ -425,7 +421,7 @@ export function NovoPratoModal({
                     {ing.nome}
                   </span>
 
-                  <div className="npm-ing-weight">
+                  <label className="npm-ing-weight">
                     <span>Peso(g)</span>
                     <input
                       type="number"
@@ -442,10 +438,12 @@ export function NovoPratoModal({
                         )
                       }
                     />
-                  </div>
+                  </label>
 
                   <div className="npm-ing-kcal">
-                    <strong>{ing.peso > 0 ? kcalLinha.toFixed(0) : "---"}</strong>
+                    <strong>
+                      {ing.peso > 0 ? kcalLinha.toFixed(0) : "---"}
+                    </strong>
                     <span>Kcal</span>
                   </div>
 

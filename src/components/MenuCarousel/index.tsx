@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Prato } from "../../domain/entities/Prato";
 import MenuItem from "../MenuItem";
 
@@ -11,6 +11,22 @@ type MenuCarouselProps = {
   quantidadeNoCarrinho: (prato: Prato) => number;
 };
 
+const GAP = 16;
+const PADDING_TRILHO = 8; // 4px de cada lado
+
+// Quanto rolar para avançar uma "página" de cards inteiros
+function medirPasso(el: HTMLDivElement) {
+  const card = el.querySelector<HTMLElement>(".carousel-slide");
+  if (!card) return el.clientWidth;
+
+  const largura = card.offsetWidth + GAP;
+  const porPagina = Math.max(
+    1,
+    Math.floor((el.clientWidth - PADDING_TRILHO + GAP) / largura + 0.01)
+  );
+  return porPagina * largura;
+}
+
 export default function MenuCarousel({
   itens,
   rankingVendas,
@@ -20,117 +36,114 @@ export default function MenuCarousel({
   quantidadeNoCarrinho,
 }: MenuCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const [paginaAtual, setPaginaAtual] = useState(0);
+  const [pagina, setPagina] = useState(0);
   const [totalPaginas, setTotalPaginas] = useState(1);
+
+  // Muda só quando os pratos mudam, não a cada novo array vindo do pai
+  const chaveItens = itens.map((p) => p.getId()).join("|");
+
+  const atualizar = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 4) {
+      setTotalPaginas(1);
+      setPagina(0);
+      return;
+    }
+
+    const passo = medirPasso(el);
+    const total = Math.ceil((maxScroll - 4) / passo) + 1;
+    const noFim = el.scrollLeft >= maxScroll - 4;
+
+    setTotalPaginas(total);
+    setPagina(
+      noFim ? total - 1 : Math.min(total - 1, Math.round(el.scrollLeft / passo))
+    );
+  }, []);
 
   useEffect(() => {
     const el = trackRef.current;
     if (!el) return;
 
-    // Volta o carrossel para o início ao trocar de categoria / lista
-    el.scrollTo({ left: 0, behavior: "auto" });
-    setPaginaAtual(0);
+    el.scrollTo({ left: 0 });
+    atualizar();
 
-    function atualizarPaginacao() {
-      if (!el) return;
-      const maxScroll = el.scrollWidth - el.clientWidth;
-      if (maxScroll <= 4) {
-        setTotalPaginas(1);
-        setPaginaAtual(0);
-        return;
-      }
-
-      const passo = Math.max(el.clientWidth * 0.85, 280);
-      const paginas = Math.max(1, Math.ceil(maxScroll / passo) + 1);
-      setTotalPaginas(paginas);
-
-      const indice = Math.min(
-        paginas - 1,
-        Math.round((el.scrollLeft / maxScroll) * (paginas - 1))
-      );
-      setPaginaAtual(indice);
-    }
-
-    atualizarPaginacao();
-    el.addEventListener("scroll", atualizarPaginacao, { passive: true });
-    window.addEventListener("resize", atualizarPaginacao);
+    const observer = new ResizeObserver(atualizar);
+    observer.observe(el);
+    el.addEventListener("scroll", atualizar, { passive: true });
 
     return () => {
-      el.removeEventListener("scroll", atualizarPaginacao);
-      window.removeEventListener("resize", atualizarPaginacao);
+      observer.disconnect();
+      el.removeEventListener("scroll", atualizar);
     };
-  }, [itens]);
-
-  function rolar(direcao: -1 | 1) {
-    const el = trackRef.current;
-    if (!el) return;
-
-    const primeiroCard = el.querySelector<HTMLElement>(".carousel-slide");
-    const larguraCard = primeiroCard ? primeiroCard.offsetWidth : 320;
-    const gap = 16;
-    const deslocamento = (larguraCard + gap) * direcao;
-
-    el.scrollBy({ left: deslocamento, behavior: "smooth" });
-  }
+  }, [chaveItens, atualizar]);
 
   function irParaPagina(indice: number) {
     const el = trackRef.current;
-    if (!el || totalPaginas <= 1) return;
-
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    const alvo = (maxScroll / (totalPaginas - 1)) * indice;
-    el.scrollTo({ left: alvo, behavior: "smooth" });
+    if (!el) return;
+    el.scrollTo({ left: indice * medirPasso(el) });
   }
 
   if (itens.length === 0) {
     return <p className="cardapio-vazio">Nenhum item nesta categoria.</p>;
   }
 
+  const temPaginas = totalPaginas > 1;
+
   return (
     <div className="carousel-wrapper">
-      <button
-        type="button"
-        className="carousel-arrow carousel-arrow--prev"
-        onClick={() => rolar(-1)}
-        aria-label="Itens anteriores"
-      >
-        ‹
-      </button>
+      <div className="carousel-viewport">
+        {temPaginas && (
+          <button
+            type="button"
+            className="carousel-arrow carousel-arrow--prev"
+            onClick={() => irParaPagina(pagina - 1)}
+            disabled={pagina === 0}
+            aria-label="Itens anteriores"
+          >
+            ‹
+          </button>
+        )}
 
-      <div ref={trackRef} className="carousel-track">
-        {itens.map((prato) => (
-          <div key={prato.getId()} className="carousel-slide">
-            <MenuItem
-              prato={prato}
-              rankingVendas={rankingVendas}
-              onAdd={onAdd}
-              onVerIngredientes={onVerIngredientes}
-              ativo={pratoJaNoCarrinho(prato)}
-              quantidade={quantidadeNoCarrinho(prato)}
-            />
-          </div>
-        ))}
+        <div ref={trackRef} className="carousel-track">
+          {itens.map((prato) => (
+            <div key={prato.getId()} className="carousel-slide">
+              <MenuItem
+                prato={prato}
+                rankingVendas={rankingVendas}
+                onAdd={onAdd}
+                onVerIngredientes={onVerIngredientes}
+                ativo={pratoJaNoCarrinho(prato)}
+                quantidade={quantidadeNoCarrinho(prato)}
+              />
+            </div>
+          ))}
+        </div>
+
+        {temPaginas && (
+          <button
+            type="button"
+            className="carousel-arrow carousel-arrow--next"
+            onClick={() => irParaPagina(pagina + 1)}
+            disabled={pagina === totalPaginas - 1}
+            aria-label="Próximos itens"
+          >
+            ›
+          </button>
+        )}
       </div>
 
-      <button
-        type="button"
-        className="carousel-arrow carousel-arrow--next"
-        onClick={() => rolar(1)}
-        aria-label="Próximos itens"
-      >
-        ›
-      </button>
-
-      {totalPaginas > 1 && (
-        <div className="carousel-dots" role="tablist" aria-label="Páginas do cardápio">
-          {Array.from({ length: totalPaginas }).map((_, idx) => (
+      {temPaginas && (
+        <div className="carousel-dots" aria-label="Páginas do cardápio">
+          {Array.from({ length: totalPaginas }, (_, idx) => (
             <button
               key={idx}
               type="button"
-              role="tab"
-              aria-selected={idx === paginaAtual}
+              aria-current={idx === pagina ? "page" : undefined}
               aria-label={`Página ${idx + 1}`}
-              className={`carousel-dot ${idx === paginaAtual ? "is-active" : ""}`}
+              className={`carousel-dot ${idx === pagina ? "is-active" : ""}`}
               onClick={() => irParaPagina(idx)}
             />
           ))}

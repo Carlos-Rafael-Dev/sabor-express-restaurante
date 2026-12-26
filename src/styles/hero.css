@@ -57,6 +57,10 @@
       min-height: 90vh;
       background-position: center;
     }
+
+    .hero-conteudo {
+      max-width: 280px;
+    }
   
     .hero-overlay {
       padding: 40px 24px;

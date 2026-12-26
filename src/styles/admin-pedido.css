@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Pedidos Administrativo (Painel de Pedidos)
+   ========================================================================== */
+   .admin-pedidos-page {
+    padding: 36px 44px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  
+  .admin-pedidos-page .admin-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+  
+  .admin-pedidos-page .admin-filtro-pill {
+    min-width: 168px;
+    height: 42px;
+    padding: 0 24px;
+    border-radius: 10px;
+    border: 1.5px solid #34a86b;
+    background-color: #ffffff;
+    color: #34a86b;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  
+  .admin-pedidos-page .admin-filtro-pill.is-active {
+    background-color: #0b6e35;
+    border-color: #0b6e35;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  
+  .admin-pedidos-page .lista-cards-pedidos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+  
+  .admin-pedidos-page .admin-vazio {
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.95rem;
+    padding: 24px 0;
+  }
+  
+  @media (max-width: 900px) {
+    .admin-pedidos-page {
+      padding: 24px 16px 36px;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .admin-pedidos-page {
+      padding: 18px 12px 32px;
+      gap: 20px;
+    }
+  
+    .admin-pedidos-page .admin-filtros {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+  
+    .admin-pedidos-page .admin-filtro-pill {
+      min-width: 0;
+      width: 100%;
+      height: 38px;
+      padding: 0 6px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  
+    .admin-pedidos-page .lista-cards-pedidos {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+  }

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Navigate, NavLink } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import CategoryFilter from "../../components/CategoryFilter";
 import { CategoriaPrato } from "../../domain/enums/CategoriaPrato";
 import { cardapio } from "../../data/cardapio";
@@ -10,7 +10,7 @@ import { Combo } from "../../domain/entities/Combo";
 import { CardAdmin } from "../../components/Card/CardAdmin";
 import { NovoPratoModal } from "../../components/Modal/NovoPratoModal";
 import NovoComboModal from "../../components/Modal/NovoComboModal";
-import logoSaborExpress from "../../../public/Logotipo-restaurante-cor.png";
+import AdminSidebar from "../../components/AdminSidebar";
 
 export default function AdminCatalogoPage() {
   const { usuario, logout, isLoading } = useUsuario();
@@ -45,6 +45,10 @@ export default function AdminCatalogoPage() {
     };
   }, []);
 
+  const itensFiltrados = useMemo<(Prato | Combo)[]>(() => {
+    return cardapio.filter((item) => item.getCategoria() === categoriaAtiva);
+  }, [categoriaAtiva]);
+
   if (isLoading) return null;
 
   if (!usuario || usuario.getTipo() !== TipoUsuario.ADMIN) {
@@ -52,10 +56,6 @@ export default function AdminCatalogoPage() {
   }
 
   const totalItens = cardapio.length;
-
-  const itensFiltrados = useMemo<(Prato | Combo)[]>(() => {
-    return cardapio.filter((item) => item.getCategoria() === categoriaAtiva);
-  }, [categoriaAtiva]);
 
   const handleCadastrar = (tipo: "PRATO" | "COMBO") => {
     setMenuAberto(false);
@@ -92,40 +92,7 @@ export default function AdminCatalogoPage() {
 
   return (
     <div className="admin-shell">
-      <aside className="admin-sidebar">
-        <div className="admin-sidebar__brand">
-          <img src={logoSaborExpress} alt="Sabor Express" />
-        </div>
-
-        <nav className="admin-nav" aria-label="Navegação administrativa">
-          <NavLink
-            to="/admin/dashboard"
-            className={({ isActive }) =>
-              `admin-nav__link ${isActive ? "is-active" : ""}`
-            }
-          >
-            Dashboard
-          </NavLink>
-
-          <NavLink
-            to="/admin/pedidos"
-            className={({ isActive }) =>
-              `admin-nav__link ${isActive ? "is-active" : ""}`
-            }
-          >
-            Pedidos
-          </NavLink>
-
-          <NavLink
-            to="/admin/catalogo"
-            className={({ isActive }) =>
-              `admin-nav__link ${isActive ? "is-active" : ""}`
-            }
-          >
-            Catálogo
-          </NavLink>
-        </nav>
-      </aside>
+      <AdminSidebar />
 
       <div className="admin-main">
         <header className="admin-topbar">
