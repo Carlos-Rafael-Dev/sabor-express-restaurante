@@ -1,10 +1,20 @@
 export class Endereco {
+  private rua: string;
+  private numero: string;
+  private bairro: string;
+  private complemento: string;
+
   constructor(
-    private rua: string,
-    private numero: string,
-    private bairro: string,
-    private complemento: string
-  ) {}
+    rua: string,
+    numero: string,
+    bairro: string,
+    complemento: string
+  ) {
+    this.rua = rua;
+    this.numero = numero;
+    this.bairro = bairro;
+    this.complemento = complemento;
+  }
 
   getRua(): string {
     return this.rua;

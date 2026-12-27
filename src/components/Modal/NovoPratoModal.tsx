@@ -29,17 +29,46 @@ type IngredienteForm = {
   kcalPor100g: number;
 };
 
-export function NovoPratoModal({
-  aberto,
+type ConteudoProps = {
+  onClose: () => void;
+  onSalvar: (dados: NovoPratoForm) => void;
+  pratoParaEditar?: Prato | null;
+};
+
+function mapearIngredientesIniciais(pratoParaEditar?: Prato | null): IngredienteForm[] {
+  if (!pratoParaEditar) return [];
+
+  return pratoParaEditar.getIngredientes().map((ing) => {
+    const base = INGREDIENTES_BASE.find((i) => i.id === ing.ingredienteId);
+    return {
+      id: ing.ingredienteId,
+      nome: base?.nome ?? "",
+      imagem: base?.imagem ?? "",
+      peso: ing.quantidade,
+      obrigatorio: ing.obrigatorio,
+      kcalPor100g: base?.kcalPor100g ?? 0,
+    };
+  });
+}
+
+function NovoPratoModalConteudo({
   onClose,
   onSalvar,
   pratoParaEditar,
-}: Props) {
-  const [categoria, setCategoria] = useState<CategoriaPrato | "">("");
-  const [nome, setNome] = useState("");
-  const [descricao, setDescricao] = useState("");
-  const [preco, setPreco] = useState<number>(0);
-  const [ingredientes, setIngredientes] = useState<IngredienteForm[]>([]);
+}: ConteudoProps) {
+  const [categoria, setCategoria] = useState<CategoriaPrato | "">(
+    () => pratoParaEditar?.getCategoria() ?? ""
+  );
+  const [nome, setNome] = useState(() => pratoParaEditar?.getNome() ?? "");
+  const [descricao, setDescricao] = useState(
+    () => pratoParaEditar?.getDescricao() ?? ""
+  );
+  const [preco, setPreco] = useState<number>(
+    () => pratoParaEditar?.getPreco() ?? 0
+  );
+  const [ingredientes, setIngredientes] = useState<IngredienteForm[]>(() =>
+    mapearIngredientesIniciais(pratoParaEditar)
+  );
   const [erro, setErro] = useState<string | null>(null);
 
   // Dropdown
@@ -55,14 +84,10 @@ export function NovoPratoModal({
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   const [imagem, setImagem] = useState<File | null>(null);
-  const [previewImagem, setPreviewImagem] = useState<string | null>(null);
+  const [previewImagem, setPreviewImagem] = useState<string | null>(
+    () => pratoParaEditar?.getImagem() ?? null
+  );
   const inputFileRef = useRef<HTMLInputElement | null>(null);
-
-  useEffect(() => {
-    if (!aberto) {
-      resetarFormulario();
-    }
-  }, [aberto]);
 
   useEffect(() => {
     function handleClickFora(event: MouseEvent) {
@@ -79,49 +104,6 @@ export function NovoPratoModal({
       document.removeEventListener("mousedown", handleClickFora);
     };
   }, []);
-
-  useEffect(() => {
-    if (!aberto || !pratoParaEditar) return;
-
-    setCategoria(pratoParaEditar.getCategoria());
-    setNome(pratoParaEditar.getNome());
-    setDescricao(pratoParaEditar.getDescricao());
-    setPreco(pratoParaEditar.getPreco());
-    setPreviewImagem(pratoParaEditar.getImagem());
-    setImagem(null);
-
-    const ingredientesFormatados = pratoParaEditar
-      .getIngredientes()
-      .map((ing) => {
-        const base = INGREDIENTES_BASE.find((i) => i.id === ing.ingredienteId);
-        return {
-          id: ing.ingredienteId,
-          nome: base?.nome ?? "",
-          imagem: base?.imagem ?? "",
-          peso: ing.quantidade,
-          obrigatorio: ing.obrigatorio,
-          kcalPor100g: base?.kcalPor100g ?? 0,
-        };
-      });
-
-    setIngredientes(ingredientesFormatados);
-  }, [aberto, pratoParaEditar]);
-
-  function resetarFormulario() {
-    setCategoria("");
-    setNome("");
-    setDescricao("");
-    setPreco(0);
-    setIngredientes([]);
-    setErro(null);
-    setBusca("");
-    setDropdownAberto(false);
-    setIngredienteSelecionado(null);
-    setImagem(null);
-    setPreviewImagem(null);
-  }
-
-  if (!aberto) return null;
 
   function adicionarIngredienteManual() {
     if (!ingredienteSelecionado) {
@@ -223,7 +205,6 @@ export function NovoPratoModal({
       imagem,
     });
 
-    resetarFormulario();
     onClose();
   }
 
@@ -496,5 +477,25 @@ export function NovoPratoModal({
         </div>
       </div>
     </div>
+  );
+}
+
+export function NovoPratoModal({
+  aberto,
+  onClose,
+  onSalvar,
+  pratoParaEditar,
+}: Props) {
+  if (!aberto) return null;
+
+  const chaveModal = pratoParaEditar ? `edit-${pratoParaEditar.getId()}` : "novo";
+
+  return (
+    <NovoPratoModalConteudo
+      key={chaveModal}
+      onClose={onClose}
+      onSalvar={onSalvar}
+      pratoParaEditar={pratoParaEditar}
+    />
   );
 }

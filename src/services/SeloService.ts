@@ -1,4 +1,3 @@
-
 import { Prato } from "../domain/entities/Prato";
 import { Combo } from "../domain/entities/Combo";
 import { Selo } from "../domain/enums/Selo";
@@ -11,6 +10,13 @@ type Ingrediente = NonNullable<
 
 export class SeloService {
   private static readonly MAX_SELOS = 2;
+
+  private static contemCategoria(
+    categorias: readonly CategoriaPrato[],
+    categoria: CategoriaPrato
+  ): boolean {
+    return categorias.includes(categoria);
+  }
 
   // IDs dos ingredientes usados para identificar características.
   private static readonly FRUTAS = [
@@ -204,157 +210,164 @@ export class SeloService {
   // PRATOS
   // =========================
 
-static getSelosPrato(
-  prato: Prato,
-  ranking: Map<string, number>
-): Selo[] {
-  const categoria = prato.getCategoria();
-  const selos: Selo[] = [];
+  static getSelosPrato(
+    prato: Prato,
+    ranking: Map<string, number>
+  ): Selo[] {
+    const categoria = prato.getCategoria();
+    const selos: Selo[] = [];
 
-  const kcal = this.calcularKcal(prato);
-  const proteina = this.calcularProteina(prato);
-  const carbo = this.calcularCarbo(prato);
-  const fibra = this.calcularFibra(prato);
+    const kcal = this.calcularKcal(prato);
+    const proteina = this.calcularProteina(prato);
+    const carbo = this.calcularCarbo(prato);
+    const fibra = this.calcularFibra(prato);
 
-  const categoriasPrincipais = [
-    CategoriaPrato.SALADAS,
-    CategoriaPrato.MASSAS,
-  ];
+    const categoriasPrincipais: readonly CategoriaPrato[] = [
+      CategoriaPrato.SALADAS,
+      CategoriaPrato.MASSAS,
+    ];
 
-  const categoriaPrincipal =
-    categoriasPrincipais.includes(categoria);
-
-  const id = prato.getId();
-  const ids = this.idsIngredientes(prato);
-
-  // 1. Destaques editoriais específicos
-  if (id === "p17") {
-    this.adicionarSelo(selos, Selo.FAVORITA);
-  }
-
-  // 2. Popularidade
-  if (this.ehMaisVendido(prato, ranking)) {
-    this.adicionarSelo(
-      selos,
-      categoria === CategoriaPrato.SOBREMESAS
-        ? Selo.FAVORITA
-        : Selo.BEST_SELLER
+    const categoriaPrincipal = this.contemCategoria(
+      categoriasPrincipais,
+      categoria
     );
-  }
 
-  // 3. Características de composição
-  if (categoriaPrincipal && this.ehVegetariano(prato)) {
-    this.adicionarSelo(selos, Selo.VEGETARIANO);
-  }
+    const id = prato.getId();
+    const ids = this.idsIngredientes(prato);
 
-  if (
-    categoriaPrincipal &&
-    this.contarIngredientes(prato, this.MEDITERRANEOS) >= 3
-  ) {
-    this.adicionarSelo(selos, Selo.MEDITERRANEO);
-  }
+    // 1. Destaques editoriais específicos
+    if (id === "p17") {
+      this.adicionarSelo(selos, Selo.FAVORITA);
+    }
 
-  if (
-    categoria === CategoriaPrato.MASSAS &&
-    this.possuiIngrediente(prato, this.INTEGRAIS)
-  ) {
-    this.adicionarSelo(selos, Selo.INTEGRAL);
-  }
+    // 2. Popularidade
+    if (this.ehMaisVendido(prato, ranking)) {
+      this.adicionarSelo(
+        selos,
+        categoria === CategoriaPrato.SOBREMESAS
+          ? Selo.FAVORITA
+          : Selo.BEST_SELLER
+      );
+    }
 
-  const quantidadeFrutas = ids.filter((id) =>
-    this.FRUTAS.includes(id)
-  ).length;
+    // 3. Características de composição
+    if (categoriaPrincipal && this.ehVegetariano(prato)) {
+      this.adicionarSelo(selos, Selo.VEGETARIANO);
+    }
 
-  if (
-    quantidadeFrutas >= 2 &&
-    [
-      CategoriaPrato.BEBIDAS,
-      CategoriaPrato.SOBREMESAS,
-    ].includes(categoria)
-  ) {
-    this.adicionarSelo(selos, Selo.FRUTAS);
-  }
+    if (
+      categoriaPrincipal &&
+      this.contarIngredientes(prato, this.MEDITERRANEOS) >= 3
+    ) {
+      this.adicionarSelo(selos, Selo.MEDITERRANEO);
+    }
 
-  if (this.possuiIngrediente(prato, this.OLEAGINOSAS)) {
-    this.adicionarSelo(selos, Selo.OLEAGINOSAS);
-  }
+    if (
+      categoria === CategoriaPrato.MASSAS &&
+      this.possuiIngrediente(prato, this.INTEGRAIS)
+    ) {
+      this.adicionarSelo(selos, Selo.INTEGRAL);
+    }
 
-  // 4. Características nutricionais
-  if (categoriaPrincipal && proteina >= 20) {
-    this.adicionarSelo(selos, Selo.PROTEINA);
-  }
+    const quantidadeFrutas = ids.filter((id) =>
+      this.FRUTAS.includes(id)
+    ).length;
 
-  if (
-    [
-      CategoriaPrato.SALADAS,
-      CategoriaPrato.MASSAS,
-      CategoriaPrato.SOBREMESAS,
-    ].includes(categoria) &&
-    fibra >= 5
-  ) {
-    this.adicionarSelo(selos, Selo.FIBRAS);
-  }
+    if (
+      quantidadeFrutas >= 2 &&
+      this.contemCategoria(
+        [CategoriaPrato.BEBIDAS, CategoriaPrato.SOBREMESAS],
+        categoria
+      )
+    ) {
+      this.adicionarSelo(selos, Selo.FRUTAS);
+    }
 
-  if (
-    [
-      CategoriaPrato.SALADAS,
-      CategoriaPrato.MASSAS,
-      CategoriaPrato.SOBREMESAS,
-    ].includes(categoria) &&
-    carbo <= 20
-  ) {
-    this.adicionarSelo(selos, Selo.LOW_CARB);
-  }
+    if (this.possuiIngrediente(prato, this.OLEAGINOSAS)) {
+      this.adicionarSelo(selos, Selo.OLEAGINOSAS);
+    }
 
-  // 5. Destaques específicos das bebidas
-  if (categoria === CategoriaPrato.BEBIDAS) {
-    switch (id) {
-      case "p11":
-        this.adicionarSelo(selos, Selo.ENERGIA);
-        break;
+    // 4. Características nutricionais
+    if (categoriaPrincipal && proteina >= 20) {
+      this.adicionarSelo(selos, Selo.PROTEINA);
+    }
 
-      case "p12":
-        this.adicionarSelo(selos, Selo.FRUTAS);
-        break;
+    if (
+      this.contemCategoria(
+        [
+          CategoriaPrato.SALADAS,
+          CategoriaPrato.MASSAS,
+          CategoriaPrato.SOBREMESAS,
+        ],
+        categoria
+      ) &&
+      fibra >= 5
+    ) {
+      this.adicionarSelo(selos, Selo.FIBRAS);
+    }
 
-      case "p13":
+    if (
+      this.contemCategoria(
+        [
+          CategoriaPrato.SALADAS,
+          CategoriaPrato.MASSAS,
+          CategoriaPrato.SOBREMESAS,
+        ],
+        categoria
+      ) &&
+      carbo <= 20
+    ) {
+      this.adicionarSelo(selos, Selo.LOW_CARB);
+    }
+
+    // 5. Destaques específicos das bebidas
+    if (categoria === CategoriaPrato.BEBIDAS) {
+      switch (id) {
+        case "p11":
+          this.adicionarSelo(selos, Selo.ENERGIA);
+          break;
+
+        case "p12":
+          this.adicionarSelo(selos, Selo.FRUTAS);
+          break;
+
+        case "p13":
+          this.adicionarSelo(selos, Selo.POS_TREINO);
+          break;
+
+        case "p14":
+          this.adicionarSelo(selos, Selo.LEVE);
+          break;
+
+        case "p15":
+          this.adicionarSelo(selos, Selo.LEVE);
+          break;
+      }
+
+      // Critérios nutricionais adicionais para bebidas
+      if (proteina >= 10) {
         this.adicionarSelo(selos, Selo.POS_TREINO);
-        break;
+      }
 
-      case "p14":
+      if (kcal >= 140) {
+        this.adicionarSelo(selos, Selo.ENERGIA);
+      }
+
+      if (kcal <= 50) {
         this.adicionarSelo(selos, Selo.LEVE);
-        break;
-
-      case "p15":
-        this.adicionarSelo(selos, Selo.LEVE);
-        break;
+      }
     }
 
-    // Critérios nutricionais adicionais para bebidas
-    if (proteina >= 10) {
-      this.adicionarSelo(selos, Selo.POS_TREINO);
+    // 6. Sobremesas
+    if (
+      categoria === CategoriaPrato.SOBREMESAS &&
+      this.podeSerSemLactose(prato)
+    ) {
+      this.adicionarSelo(selos, Selo.SEM_LACTOSE);
     }
 
-    if (kcal >= 140) {
-      this.adicionarSelo(selos, Selo.ENERGIA);
-    }
-
-    if (kcal <= 50) {
-      this.adicionarSelo(selos, Selo.LEVE);
-    }
+    return selos.slice(0, this.MAX_SELOS);
   }
-
-  // 6. Sobremesas
-  if (
-    categoria === CategoriaPrato.SOBREMESAS &&
-    this.podeSerSemLactose(prato)
-  ) {
-    this.adicionarSelo(selos, Selo.SEM_LACTOSE);
-  }
-
-  return selos.slice(0, this.MAX_SELOS);
-}
-
 
   // =========================
   // COMBOS

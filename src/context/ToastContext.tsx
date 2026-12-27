@@ -1,30 +1,22 @@
-import { createContext, useState } from "react";
+import { useState } from "react";
+import { ToastContext } from "./toastContext";
 
 type Toast = {
   id: number;
   message: string;
 };
 
-type ToastContextType = {
-  showToast: (message: string) => void;
-};
-
-export const ToastContext = createContext<ToastContextType>(
-  {} as ToastContextType
-);
-
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
 
   function showToast(message: string) {
-    const id = Date.now();
+    const id = Date.now() + Math.random();
 
     setToasts((prev) => [...prev, { id, message }]);
 
     setTimeout(() => {
       setToasts((prev) => prev.filter((toast) => toast.id !== id));
     }, 2500);
-
   }
 
   return (

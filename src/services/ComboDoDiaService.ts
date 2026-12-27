@@ -41,7 +41,7 @@ export class ComboDoDiaService {
     // ---------- helpers -----------------
   
     private static sortear(pratos: Prato[], seed: number): Prato {
-      let random = this.pseudoRandom(seed);
+      const random = this.pseudoRandom(seed);
       const index = Math.abs(random) % pratos.length;
       return pratos[index];
     }

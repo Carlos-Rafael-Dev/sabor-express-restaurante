@@ -17,16 +17,19 @@ export type UsuarioDTO = {
 };
 
 export class Usuario {
-
+  private nome: string;
+  private telefone: string;
   private endereco?: Endereco;
   private tipo: TipoUsuario;
 
   constructor(
-    private nome: string,
-    private telefone: string,
+    nome: string,
+    telefone: string,
     tipo: TipoUsuario = TipoUsuario.CLIENTE,
     endereco?: Endereco
   ) {
+    this.nome = nome;
+    this.telefone = telefone;
     this.tipo = tipo;
     this.endereco = endereco;
   }
@@ -78,26 +81,26 @@ export class Usuario {
       nome: this.nome,
       telefone: this.telefone,
       tipo: this.tipo,
-      endereco: this.endereco?
-    {
-      rua: this.endereco.getRua(),
-      numero: this.endereco.getNumero(),
-      bairro: this.endereco.getBairro(),
-      complemento: this.endereco.getComplemento()
-    }
-    : undefined,
-    }; 
+      endereco: this.endereco
+        ? {
+            rua: this.endereco.getRua(),
+            numero: this.endereco.getNumero(),
+            bairro: this.endereco.getBairro(),
+            complemento: this.endereco.getComplemento(),
+          }
+        : undefined,
+    };
   }
 
   static fromJSON(json: UsuarioDTO): Usuario {
     const endereco = json.endereco
-    ? new Endereco(
-      json.endereco.rua,
-      json.endereco.numero,
-      json.endereco.bairro,
-      json.endereco.complemento
-    )
-    : undefined;
+      ? new Endereco(
+          json.endereco.rua,
+          json.endereco.numero,
+          json.endereco.bairro,
+          json.endereco.complemento
+        )
+      : undefined;
 
     return new Usuario(
       json.nome,
@@ -106,7 +109,6 @@ export class Usuario {
       endereco
     );
   }
-
 }
 
 //Usuario simples

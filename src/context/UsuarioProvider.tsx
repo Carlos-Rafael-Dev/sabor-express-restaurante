@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { UsuarioContext } from "./UsuarioContext";
 import { Usuario } from "../domain/entities/Usuario";
 import { Endereco } from "../domain/valueObjects/Endereco";
@@ -23,10 +23,54 @@ type UsuarioStorage = {
   };
 };
 
+function restaurarUsuario(): Usuario | null {
+  const usuarioSalvo = localStorage.getItem("usuario");
+  if (!usuarioSalvo) return null;
+
+  try {
+    const parsed: UsuarioStorage = JSON.parse(usuarioSalvo);
+
+    const endereco = parsed.endereco
+      ? new Endereco(
+          parsed.endereco.rua,
+          parsed.endereco.numero,
+          parsed.endereco.bairro,
+          parsed.endereco.complemento ?? ""
+        )
+      : undefined;
+
+    return new Usuario(
+      parsed.nome,
+      parsed.telefone,
+      parsed.tipo,
+      endereco
+    );
+  } catch (error) {
+    console.error("Erro ao restaurar usuário", error);
+    localStorage.removeItem("usuario");
+    return null;
+  }
+}
+
+function restaurarHistoricoPedidos(): PedidoDTO[] {
+  const pedidosSalvos = localStorage.getItem("historicoPedidos");
+  if (!pedidosSalvos) return [];
+
+  try {
+    const parsed: unknown = JSON.parse(pedidosSalvos);
+    return Array.isArray(parsed) ? (parsed as PedidoDTO[]) : [];
+  } catch {
+    localStorage.removeItem("historicoPedidos");
+    return [];
+  }
+}
+
 export function UsuarioProvider({ children }: Props) {
-  const [usuario, setUsuario] = useState<Usuario | null>(null);
-  const [historicoPedidos, setHistoricoPedidos] = useState<PedidoDTO[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [usuario, setUsuario] = useState<Usuario | null>(restaurarUsuario);
+  const [historicoPedidos, setHistoricoPedidos] = useState<PedidoDTO[]>(
+    restaurarHistoricoPedidos
+  );
+  const [isLoading] = useState(false);
 
   const isAutenticado = !!usuario;
 
@@ -70,7 +114,7 @@ export function UsuarioProvider({ children }: Props) {
 
     const pedido = Pedido.fromJSON(pedidoDTO);
 
-    const pedidoProcessado = PedidoService.criarPedido(pedido, usuario);
+    const pedidoProcessado = PedidoService.criarPedido(pedido);
 
     const novosPedidos = [...historicoPedidos, pedidoProcessado.toJSON()];
     setHistoricoPedidos(novosPedidos);
@@ -87,12 +131,11 @@ export function UsuarioProvider({ children }: Props) {
 
       const pedidoAtualizado = PedidoService.atualizarStatus(
         pedido,
-        novoStatus,
-        usuario
+        novoStatus
       );
 
-      return pedidoAtualizado.toJSON()
-    })
+      return pedidoAtualizado.toJSON();
+    });
 
     setHistoricoPedidos(pedidoAtualizados);
     localStorage.setItem("historicoPedidos", JSON.stringify(pedidoAtualizados));
@@ -104,48 +147,6 @@ export function UsuarioProvider({ children }: Props) {
     localStorage.removeItem("usuario");
     //localStorage.removeItem("historicoPedidos");
   }
-
-  useEffect(() => {
-    const usuarioSalvo = localStorage.getItem("usuario");
-    const pedidosSalvos = localStorage.getItem("historicoPedidos");
-
-    if (usuarioSalvo) {
-      try {
-        const parsed: UsuarioStorage = JSON.parse(usuarioSalvo);
-
-        const endereco = parsed.endereco
-          ? new Endereco(
-              parsed.endereco.rua,
-              parsed.endereco.numero,
-              parsed.endereco.bairro,
-              parsed.endereco.complemento ?? ""
-            )
-          : undefined;
-
-        const usuarioRestaurado = new Usuario(
-          parsed.nome,
-          parsed.telefone,
-          parsed.tipo,
-          endereco
-        );
-
-        setUsuario(usuarioRestaurado);
-      } catch (error) {
-        console.error("Erro ao restaurar usuário", error);
-        localStorage.removeItem("usuario");
-      }
-    }
-
-    if (pedidosSalvos) {
-      try {
-      setHistoricoPedidos(JSON.parse(pedidosSalvos));
-    } catch {
-      localStorage.removeItem("historicoPedidos")
-    }
-  }
-
-    setIsLoading(false);
-  }, []);
 
   return (
     <UsuarioContext.Provider

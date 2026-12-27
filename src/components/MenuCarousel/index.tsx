@@ -68,13 +68,15 @@ export default function MenuCarousel({
     if (!el) return;
 
     el.scrollTo({ left: 0 });
-    atualizar();
 
     const observer = new ResizeObserver(atualizar);
     observer.observe(el);
     el.addEventListener("scroll", atualizar, { passive: true });
 
+    const rafId = window.requestAnimationFrame(atualizar);
+
     return () => {
+      window.cancelAnimationFrame(rafId);
       observer.disconnect();
       el.removeEventListener("scroll", atualizar);
     };

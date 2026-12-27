@@ -4,10 +4,24 @@ import { useUsuario } from "../../hooks/useUsuario";
 import Button from "../../components/Button";
 import { useLocation, useNavigate } from "react-router-dom";
 
+type EnderecoLocationState = {
+  modo?: "cadastro" | "edicao";
+};
+
 export default function EnderecoPage() {
   const { usuario, definirEndereco } = useUsuario();
   const navigate = useNavigate();
   const location = useLocation();
+
+  const enderecoAtual = usuario?.getEndereco();
+
+  const [rua, setRua] = useState(enderecoAtual?.getRua() ?? "");
+  const [numero, setNumero] = useState(enderecoAtual?.getNumero() ?? "");
+  const [bairro, setBairro] = useState(enderecoAtual?.getBairro() ?? "");
+  const [complemento, setComplemento] = useState(
+    enderecoAtual?.getComplemento() ?? ""
+  );
+  const [erro, setErro] = useState("");
 
   if (!usuario) {
     return (
@@ -21,17 +35,8 @@ export default function EnderecoPage() {
     );
   }
 
-  const enderecoAtual = usuario.getEndereco();
-
-  const [rua, setRua] = useState(enderecoAtual?.getRua() ?? "");
-  const [numero, setNumero] = useState(enderecoAtual?.getNumero() ?? "");
-  const [bairro, setBairro] = useState(enderecoAtual?.getBairro() ?? "");
-  const [complemento, setComplemento] = useState(
-    enderecoAtual?.getComplemento() ?? ""
-  );
-  const [erro, setErro] = useState("");
-
-  const modo = location.state?.modo ?? "edicao";
+  const state = location.state as EnderecoLocationState | null;
+  const modo = state?.modo ?? "edicao";
 
   function validarCampos(): boolean {
     if (!rua.trim() || !numero.trim() || !bairro.trim()) {

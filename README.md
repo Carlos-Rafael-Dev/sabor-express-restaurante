@@ -136,8 +136,8 @@ Jovens adultos de 20 a 40 anos que valorizam alimentação saudável e praticida
 - **Cores:** verde, branco e laranja
 - **Tipografia:** Google Fonts (Poppins ou Roboto)
 - **Abordagem:** mobile-first, botões de ação destacados e transições suaves
-- **Protótipo no Figma:** _adicionar link_
+- **Protótipo no Figma:** ![](https://www.figma.com/site/RlUYFtLxj6jmuIR2Tdmcir/saborExpress?node-id=0-1&p=f&t=azhfW5s74f5Ckfh8-0)
 
 ## Deploy
 
-Hospedagem prevista no GitHub Pages ou Netlify. _Adicionar link da versão publicada._
+Hospedagem prevista no Netlify. _Adicionar link da versão publicada._

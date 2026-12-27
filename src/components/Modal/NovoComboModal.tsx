@@ -27,26 +27,28 @@ export type NovoComboForm = {
   pratos: PratoComboForm[];
 };
 
-export default function NovoComboModal({
-  aberto,
+type ConteudoProps = {
+  onClose: () => void;
+  onSalvar: (dados: NovoComboForm) => void;
+  comboParaEditar?: Combo | null;
+};
+
+function calcularTotalPratos(
+  itens: PratoComboForm[],
+  disponiveis: Prato[]
+): number {
+  return itens.reduce((acc, item) => {
+    const prato = disponiveis.find((p) => p.getId() === item.pratoId);
+    if (!prato) return acc;
+    return acc + prato.getPreco() * item.quantidade;
+  }, 0);
+}
+
+function NovoComboModalConteudo({
   onClose,
   onSalvar,
   comboParaEditar,
-}: Props) {
-  const [nome, setNome] = useState("");
-  const [descricao, setDescricao] = useState("");
-  const [preco, setPreco] = useState<number>(0);
-  const [pratos, setPratos] = useState<PratoComboForm[]>([]);
-  const [busca, setBusca] = useState("");
-  const [dropdown, setDropdown] = useState(false);
-  const [erro, setErro] = useState<string | null>(null);
-
-  const [imagem, setImagem] = useState<File | null>(null);
-  const [preview, setPreview] = useState<string | null>(null);
-
-  const inputFileRef = useRef<HTMLInputElement>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
+}: ConteudoProps) {
   const pratosDisponiveis = useMemo(
     () =>
       cardapio.filter(
@@ -56,11 +58,33 @@ export default function NovoComboModal({
     []
   );
 
-  useEffect(() => {
-    if (!aberto) {
-      resetarFormulario();
-    }
-  }, [aberto]);
+  const [nome, setNome] = useState(() => comboParaEditar?.getNome() ?? "");
+  const [descricao, setDescricao] = useState(
+    () => comboParaEditar?.getDescricao() ?? ""
+  );
+  const [preco, setPreco] = useState<number>(
+    () => comboParaEditar?.getPreco() ?? 0
+  );
+  const [pratos, setPratos] = useState<PratoComboForm[]>(() =>
+    comboParaEditar
+      ? comboParaEditar.getPratos().map((prato) => ({
+          pratoId: prato.getId(),
+          nome: prato.getNome(),
+          quantidade: 1,
+        }))
+      : []
+  );
+  const [busca, setBusca] = useState("");
+  const [dropdown, setDropdown] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
+
+  const [imagem, setImagem] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(
+    () => comboParaEditar?.getImagem() ?? null
+  );
+
+  const inputFileRef = useRef<HTMLInputElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -78,39 +102,6 @@ export default function NovoComboModal({
     };
   }, []);
 
-  useEffect(() => {
-    if (!aberto || !comboParaEditar) return;
-
-    setNome(comboParaEditar.getNome());
-    setDescricao(comboParaEditar.getDescricao());
-    setPreco(comboParaEditar.getPreco());
-    setPreview(comboParaEditar.getImagem());
-    setImagem(null);
-    setErro(null);
-
-    const pratosDoCombo = comboParaEditar.getPratos().map((prato) => ({
-      pratoId: prato.getId(),
-      nome: prato.getNome(),
-      quantidade: 1,
-    }));
-
-    setPratos(pratosDoCombo);
-  }, [comboParaEditar, aberto]);
-
-  useEffect(() => {
-    if (comboParaEditar) return;
-
-    const total = pratos.reduce((acc, item) => {
-      const prato = pratosDisponiveis.find((p) => p.getId() === item.pratoId);
-      if (!prato) return acc;
-      return acc + prato.getPreco() * item.quantidade;
-    }, 0);
-
-    setPreco(total);
-  }, [pratos, comboParaEditar, pratosDisponiveis]);
-
-  if (!aberto) return null;
-
   const pratosFiltrados =
     busca.trim() === ""
       ? pratosDisponiveis
@@ -118,16 +109,16 @@ export default function NovoComboModal({
           p.getNome().toLowerCase().includes(busca.trim().toLowerCase())
         );
 
-  function resetarFormulario() {
-    setNome("");
-    setDescricao("");
-    setPreco(0);
-    setBusca("");
-    setImagem(null);
-    setPratos([]);
-    setDropdown(false);
-    setPreview(null);
-    setErro(null);
+  function atualizarPratos(
+    transformador: (prev: PratoComboForm[]) => PratoComboForm[]
+  ) {
+    setPratos((prev) => {
+      const proximos = transformador(prev);
+      if (!comboParaEditar) {
+        setPreco(calcularTotalPratos(proximos, pratosDisponiveis));
+      }
+      return proximos;
+    });
   }
 
   function adicionarPrato(prato: Prato) {
@@ -137,7 +128,7 @@ export default function NovoComboModal({
       return;
     }
 
-    setPratos((prev) => [
+    atualizarPratos((prev) => [
       ...prev,
       {
         pratoId: prato.getId(),
@@ -173,12 +164,12 @@ export default function NovoComboModal({
   }
 
   function removerPrato(id: string) {
-    setPratos((prev) => prev.filter((p) => p.pratoId !== id));
+    atualizarPratos((prev) => prev.filter((p) => p.pratoId !== id));
   }
 
   function alterarQuantidade(id: string, qtd: number) {
     const quantidadeSegura = Number.isNaN(qtd) ? 1 : Math.max(1, qtd);
-    setPratos((prev) =>
+    atualizarPratos((prev) =>
       prev.map((p) =>
         p.pratoId === id ? { ...p, quantidade: quantidadeSegura } : p
       )
@@ -216,7 +207,6 @@ export default function NovoComboModal({
       pratos,
     });
 
-    resetarFormulario();
     onClose();
   }
 
@@ -400,5 +390,27 @@ export default function NovoComboModal({
         </div>
       </div>
     </div>
+  );
+}
+
+export default function NovoComboModal({
+  aberto,
+  onClose,
+  onSalvar,
+  comboParaEditar,
+}: Props) {
+  if (!aberto) return null;
+
+  const chaveModal = comboParaEditar
+    ? `edit-${comboParaEditar.getId()}`
+    : "novo";
+
+  return (
+    <NovoComboModalConteudo
+      key={chaveModal}
+      onClose={onClose}
+      onSalvar={onSalvar}
+      comboParaEditar={comboParaEditar}
+    />
   );
 }

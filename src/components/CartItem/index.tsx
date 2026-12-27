@@ -1,5 +1,7 @@
+import type { ItemPedido } from "../../domain/entities/ItemPedido";
+
 type Props = {
-  item: any;
+  item: ItemPedido;
   index: number;
   onAdd: (index: number) => void;
   onRemove: (index: number) => void;

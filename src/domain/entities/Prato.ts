@@ -1,7 +1,7 @@
 //Entidade Prato
 //Representa um item do cardápio
 import { buscarIngrediente } from "../../data/listaDeIngredientes";
-import { CategoriaPrato } from "../enums/CategoriaPrato";
+import type { CategoriaPrato } from "../enums/CategoriaPrato";
 import type { Selo } from "../enums/Selo";
 import type { IngredientePrato } from "../valueObjects/IngredientePrato";
 
@@ -13,20 +13,38 @@ export type PratoDTO = {
   preco: number;
   categoria: CategoriaPrato;
   ingredientes: IngredientePrato[];
-  selos: Selo[]
+  selos: Selo[];
 };
 
 export class Prato {
+  public readonly id: string;
+  public imagem: string;
+  public nome: string;
+  public descricao: string;
+  public preco: number;
+  public categoria: CategoriaPrato;
+  public ingredientes: IngredientePrato[];
+  public selos: Selo[];
+
   constructor(
-    public readonly id: string,
-    public imagem: string,
-    public nome: string,
-    public descricao: string,
-    public preco: number,
-    public categoria: CategoriaPrato,
-    public ingredientes: IngredientePrato[],
-    public selos: Selo[] = []
-  ) {}
+    id: string,
+    imagem: string,
+    nome: string,
+    descricao: string,
+    preco: number,
+    categoria: CategoriaPrato,
+    ingredientes: IngredientePrato[],
+    selos: Selo[] = []
+  ) {
+    this.id = id;
+    this.imagem = imagem;
+    this.nome = nome;
+    this.descricao = descricao;
+    this.preco = preco;
+    this.categoria = categoria;
+    this.ingredientes = ingredientes;
+    this.selos = selos;
+  }
 
   getId() {
     return this.id;
@@ -57,7 +75,7 @@ export class Prato {
   }
 
   getSelo() {
-    return this.selos
+    return this.selos;
   }
 
   get kcalTotal(): number {
@@ -151,7 +169,7 @@ export class Prato {
       preco: this.preco,
       categoria: this.categoria,
       ingredientes: this.ingredientes,
-      selos: this.selos
+      selos: this.selos,
     };
   }
 

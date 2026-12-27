@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { Prato } from "../../domain/entities/Prato";
 import Button from "../Button";
 import IngredienteItem from "./IngredienteItem";
@@ -12,41 +12,37 @@ type Props = {
   onSalvar: (prato: Prato) => void;
 };
 
-export default function IngredientesModal({
+type ConteudoModalProps = {
+  prato: Prato;
+  onFechar: () => void;
+  onSalvar: (prato: Prato) => void;
+};
+
+function IngredientesModalConteudo({
   prato,
-  aberto,
   onFechar,
   onSalvar,
-}: Props) {
-  const [pratoEditado, setPratoEditado] = useState<Prato | null>(null);
-  const [pratosCombo, setPratosCombo] = useState<Prato[]>([]);
+}: ConteudoModalProps) {
+  const isCombo = prato instanceof Combo;
+
+  const [pratosCombo, setPratosCombo] = useState<Prato[]>(() =>
+    isCombo ? prato.getPratos().map((p) => p.clonar()) : []
+  );
+
   const [pratoSelecionadoId, setPratoSelecionadoId] = useState<string | null>(
-    null
+    () => (isCombo ? pratosCombo[0]?.getId() ?? null : null)
+  );
+
+  const [pratoEditado, setPratoEditado] = useState<Prato | null>(() =>
+    isCombo ? null : prato.clonar()
   );
 
   const pratoSelecionado =
     pratosCombo.find((p) => p.getId() === pratoSelecionadoId) ?? null;
 
-  useEffect(() => {
-    if (!aberto) return;
-
-    if (prato instanceof Combo) {
-      const clones = prato.getPratos().map((p) => p.clonar());
-      setPratosCombo(clones);
-      setPratoSelecionadoId(clones[0]?.getId() ?? null);
-      setPratoEditado(null);
-    } else {
-      setPratoEditado(prato.clonar());
-      setPratosCombo([]);
-      setPratoSelecionadoId(null);
-    }
-  }, [prato, aberto]);
-
-  if (!aberto) return null;
-
   function toggleIngrediente(id: string) {
     if (pratoEditado) {
-      setPratoEditado((prev) => prev!.toggleIngrediente(id));
+      setPratoEditado((prev) => (prev ? prev.toggleIngrediente(id) : prev));
     }
 
     if (pratoSelecionadoId) {
@@ -167,5 +163,23 @@ export default function IngredientesModal({
         )}
       </div>
     </div>
+  );
+}
+
+export default function IngredientesModal({
+  prato,
+  aberto,
+  onFechar,
+  onSalvar,
+}: Props) {
+  if (!aberto) return null;
+
+  return (
+    <IngredientesModalConteudo
+      key={prato.getId()}
+      prato={prato}
+      onFechar={onFechar}
+      onSalvar={onSalvar}
+    />
   );
 }

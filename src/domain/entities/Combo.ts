@@ -7,10 +7,14 @@ import type { PratoDTO } from "./Prato";
 export type ComboDTO = PratoDTO & {
   pratos: PratoDTO[];
   percentualDesconto: number;
-  selos: Selo[]
+  selos: Selo[];
 };
 
 export class Combo extends Prato {
+  private pratos: Prato[];
+  private percentualDesconto: number;
+  public selos: Selo[];
+
   constructor(
     id: string,
     imagem: string,
@@ -18,15 +22,19 @@ export class Combo extends Prato {
     descricao: string,
     categoria: CategoriaPrato,
     ingrediente: IngredientePrato[],
-    private pratos: Prato[],
-    private percentualDesconto: number = 0.1,
-    public selos: Selo[] = []
+    pratos: Prato[],
+    percentualDesconto: number = 0.1,
+    selos: Selo[] = []
   ) {
     super(id, imagem, nome, descricao, 0, categoria, ingrediente);
 
     if (pratos.length === 0) {
       throw new Error("Um combo deve possuir ao menos um prato.");
     }
+
+    this.pratos = pratos;
+    this.percentualDesconto = percentualDesconto;
+    this.selos = selos;
   }
 
   getPratos(): Prato[] {
@@ -89,16 +97,16 @@ export class Combo extends Prato {
       imagem: this.getImagem(),
       nome: this.getNome(),
       descricao: this.getDescricao(),
-      preco: this.getPreco(), // 🔴 obrigatório (mesmo sendo calculado)
+      preco: this.getPreco(), // obrigatório (mesmo sendo calculado)
       categoria: this.getCategoria(),
       ingredientes: [], // combos não têm ingredientes próprios
       percentualDesconto: this.percentualDesconto,
       pratos: this.pratos.map((p) => p.toJSON()),
-      selos: this.getSelo()
+      selos: this.getSelo(),
     };
   }
 
-  static fromJSON(json: any): Combo {
+  static fromJSON(json: ComboDTO): Combo {
     return new Combo(
       json.id,
       json.imagem,
@@ -106,8 +114,9 @@ export class Combo extends Prato {
       json.descricao,
       json.categoria,
       [], // ingredientes do combo são derivados
-      json.pratos.map((p: any) => Prato.fromJSON(p)),
-      json.percentualDesconto
+      json.pratos.map((p: PratoDTO) => Prato.fromJSON(p)),
+      json.percentualDesconto,
+      json.selos ?? []
     );
   }
 }
