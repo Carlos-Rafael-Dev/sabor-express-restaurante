@@ -1,4 +1,4 @@
-# Sabor Express 🥗
+# Restaurante Sabor Express 🥗
 
 Aplicação web de delivery para o **Sabor Express**, um restaurante de comida saudável. O cliente consulta o cardápio, personaliza ingredientes, monta o pedido e o administrador acompanha tudo em uma área própria.
 
@@ -109,9 +109,9 @@ Modelagem inicial das entidades `Usuario`, `Prato`, `Combo` e `Pedido`. A implem
 | ID | Requisito |
 | --- | --- |
 | RF01 | Exibir o cardápio dividido em categorias |
-| RF02 | Mostrar nome, descrição, preço e botão “Pedir via WhatsApp” em cada item |
+| RF02 | Mostrar nome, descrição, preço em cada item |
 | RF03 | Abrir o WhatsApp com a mensagem pré-formatada |
-| RF04 | Ter Home, Cardápio, Sobre Nós e Contato |
+| RF04 | Ter Home, Cardápio, Sobre e Contato |
 | RF05 | Ter menu funcional no desktop e no mobile |
 
 ### Não funcionais
