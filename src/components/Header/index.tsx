@@ -1,5 +1,6 @@
 import sacolaIcon from "../../assets/bolsa-de-compras.png";
 import loginIcon from "../../assets/usuario-login.png";
+import loginAtivoIcon from "../../assets/usuario-login-ativo.png";
 import { useState } from "react";
 import PedidoPage from "../../pages/Pedido";
 import { usePedido } from "../../hooks/usePedido";
@@ -65,12 +66,19 @@ export default function Header() {
       </nav>
 
       <div className="header-acoes">
-        <NavLink
+      <NavLink
           to={usuario ? "/usuario" : "/login"}
-          className="user-login"
-          aria-label={usuario ? "Perfil do usuário" : "Entrar"}
+          className={`user-login ${usuario ? "is-logged-in" : ""}`}
+          aria-label={usuario ? `Perfil de ${usuario.getNome()}` : "Entrar"}
+          title={usuario ? usuario.getNome() : "Entrar"}
         >
-          <img src={loginIcon} alt="Usuário" />
+          {usuario && (
+            <span className="user-name">{usuario.getNome()}</span>
+          )}
+          <img
+            src={usuario ? loginAtivoIcon : loginIcon}
+            alt={usuario ? `Usuário ${usuario.getNome()}` : "Usuário"}
+          />
         </NavLink>
 
         <button
