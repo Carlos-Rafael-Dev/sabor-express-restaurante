@@ -1,5 +1,7 @@
 # Restaurante Sabor Express 🥗
 
+![Hero do Restaurante Sabor Express](docs/hero-sabor-express.png)
+
 Aplicação web de delivery para o **Sabor Express**, um restaurante de comida saudável. O cliente consulta o cardápio, personaliza ingredientes, monta o pedido e o administrador acompanha tudo em uma área própria.
 
 ## Sumário
@@ -14,10 +16,13 @@ Aplicação web de delivery para o **Sabor Express**, um restaurante de comida s
 - [Requisitos](#requisitos)
 - [Público-alvo](#público-alvo)
 - [Design](#design)
+- [Deploy](#deploy)
 
 ## Sobre o projeto
 
 O restaurante dependia apenas das redes sociais para divulgação, o que dificultava a comunicação e os pedidos online. O projeto reúne cardápio e pedidos em um site responsivo, com envio de pedidos via WhatsApp.
+
+Além da interface de delivery, a aplicação mantém estado e entidades (`Usuario`, `Pedido`, `Combo`) persistidos localmente via `localStorage` com serialização explícita (`toJSON`/`fromJSON`) e aderência estrita ao TypeScript (`erasableSyntaxOnly`).
 
 ## Funcionalidades
 
@@ -109,10 +114,13 @@ Modelagem inicial das entidades `Usuario`, `Prato`, `Combo` e `Pedido`. A implem
 | ID | Requisito |
 | --- | --- |
 | RF01 | Exibir o cardápio dividido em categorias |
-| RF02 | Mostrar nome, descrição, preço em cada item |
+| RF02 | Mostrar nome, descrição e preço em cada item |
 | RF03 | Abrir o WhatsApp com a mensagem pré-formatada |
 | RF04 | Ter Home, Cardápio, Sobre e Contato |
 | RF05 | Ter menu funcional no desktop e no mobile |
+| RF06 | Permitir personalização de ingredientes com cálculo de calorias |
+| RF07 | Oferecer login, área do usuário, endereço e histórico de pedidos |
+| RF08 | Disponibilizar área administrativa (`/admin`) para gestão de pedidos e catálogo |
 
 ### Não funcionais
 
@@ -126,9 +134,9 @@ Modelagem inicial das entidades `Usuario`, `Prato`, `Combo` e `Pedido`. A implem
 
 ## Público-alvo
 
-Jovens adultos de 20 a 40 anos que valorizam alimentação saudável e praticidade.
+Adultos que valorizam alimentação saudável e praticidade no dia a dia (com foco principal entre 20 e 45 anos).
 
-- **Fabio Menezes, 36, analista de dados:** quer pedir rápido pelo celular, sem instalar aplicativos.
+- **Fabio Menezes, 26, analista de dados:** quer pedir rápido pelo celular, sem instalar aplicativos.
 - **Renata Lima, 42, professora:** busca refeições saudáveis para a família, com ingredientes claros e textos legíveis.
 
 ## Design
