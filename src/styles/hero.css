@@ -1,70 +1,81 @@
 /* HERO */
 .hero-section {
-    position: relative;
-    width: 100%;
-    min-height: 80svh; /* fallback abaixo para browsers mais antigos */
-    min-height: 80vh;
-    background-size: cover;
-    background-position: center right;
-    background-repeat: no-repeat;
-    display: flex;
-    align-items: center;
-  }
-  
+  position: relative;
+  width: 100%;
+  min-height: 80svh; /* fallback abaixo para browsers mais antigos */
+  min-height: 80vh;
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+}
+
+.hero-overlay {
+  width: 100%;
+  min-height: inherit;
+  padding: 64px;
+  display: flex;
+  align-items: center;
+  background: none; /* remove o véu esbranquiçado */
+}
+
+.hero-conteudo {
+  max-width: 660px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hero-conteudo h1 {
+  font-size: clamp(2.8rem, 4.8vw, 4.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #16613d;
+  font-weight: 700;
+}
+
+.hero-destaque {
+  color: var(--color-secondary);
+  font-style: italic;
+}
+
+.hero-conteudo p {
+  font-size: clamp(1.1rem, 1.35vw, 1.35rem);
+  line-height: 1.55;
+  color: #333333;
+  max-width: 520px;
+}
+
+.hero-cta {
+  width: fit-content;
+}
+
+@media (max-width: 768px) {
+  .hero-section,
   .hero-overlay {
-    width: 100%;
-    min-height: inherit;
-    padding: 64px;
-    display: flex;
-    align-items: center;
-    background: none; /* remove o véu esbranquiçado */
+    min-height: 85svh;
+    min-height: 85vh;
+    background-position: center;
   }
-  
+
   .hero-conteudo {
-    max-width: 540px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+    max-width: 280px;
+    gap: 16px;
   }
-  
+
   .hero-conteudo h1 {
-    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-size: clamp(2.1rem, 7vw, 2.7rem);
     line-height: 1.12;
-    color: #16613d;
-    font-weight: 700;
   }
-  
-  .hero-destaque {
-    color: var(--color-secondary);
-    font-style: italic;
-  }
-  
+
   .hero-conteudo p {
     font-size: 1rem;
-    line-height: 1.55;
-    color: #333333;
-    max-width: 420px;
+    max-width: 260px;
   }
-  
-  .hero-cta {
-    width: fit-content;
-  }
-  
-  @media (max-width: 768px) {
-    .hero-section,
-    .hero-overlay {
-      min-height: 90svh;
-      min-height: 90vh;
-      background-position: center;
-    }
 
-    .hero-conteudo {
-      max-width: 280px;
-    }
-  
-    .hero-overlay {
-      padding: 40px 24px;
-      background: none;
-    }
+  .hero-overlay {
+    padding: 40px 24px;
+    background: none;
   }
-  
+}
