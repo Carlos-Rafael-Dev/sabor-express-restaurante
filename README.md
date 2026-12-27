@@ -1,6 +1,6 @@
 # Restaurante Sabor Express 🥗
 
-![Hero do Restaurante Sabor Express](docs/hero-sabor-express.png)
+![Hero do Restaurante Sabor Express](docs/hero-sabor-express.jpeg)
 
 Aplicação web de delivery para o **Sabor Express**, um restaurante de comida saudável. O cliente consulta o cardápio, personaliza ingredientes, monta o pedido e o administrador acompanha tudo em uma área própria.
 
