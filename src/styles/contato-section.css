@@ -1,113 +1,118 @@
 /* CONTATO */
 .contato-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 48px;
-    padding: 80px 64px;
-    background-color: var(--color-bg);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  padding: 80px 64px;
+  background-color: var(--color-bg);
+}
+
+.contato-info {
+  min-width: 0;
+}
+
+.contato-info h2 {
+  font-size: 2rem;
+  color: #0b6e35;
+  line-height: 1.25;
+  margin-bottom: 24px;
+}
+
+.contato-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.contato-lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-text, var(--color-texto, #333333));
+  overflow-wrap: anywhere;
+}
+
+.contato-lista .status-aberto {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.contato-lista .status-fechado {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: #333333;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.btn-whatsapp:hover {
+  color: #25d366;
+  transform: scale(1.1);
+}
+
+.contato-mapa {
+  width: 100%;
+  min-width: 0;
+  height: 300px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: #e8f0fe;
+}
+
+.contato-mapa iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .contato-section {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 56px 24px;
   }
-  
-  .contato-info {
-    min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .contato-section {
+    gap: 24px;
+    padding: 44px 20px;
   }
-  
+
   .contato-info h2 {
-    font-size: 2rem;
-    color: #0b6e35;
-    line-height: 1.25;
-    margin-bottom: 24px;
+    font-size: 1.55rem;
+    margin-bottom: 16px;
   }
-  
+
   .contato-lista {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 28px;
+    gap: 10px;
+    margin-bottom: 20px;
   }
-  
+
   .contato-lista li {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    color: var(--color-text);
-    overflow-wrap: anywhere;
+    font-size: 0.9rem;
   }
-  
-  .contato-lista .status-aberto {
-    color: var(--color-primary);
-    font-weight: 600;
-  }
-  
+
   .btn-whatsapp {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    color: #333333;
-    transition: transform 0.2s ease, color 0.2s ease;
+    width: 44px;
+    height: 44px;
   }
-  
-  .btn-whatsapp:hover {
-    color: #25d366;
-    transform: scale(1.1);
-  }
-  
+
   .contato-mapa {
-    width: 100%;
-    min-width: 0;
-    height: 300px;
-    border-radius: var(--radius);
-    overflow: hidden;
-    background-color: #e8f0fe;
+    height: 230px;
+    border-radius: 18px;
   }
-  
-  .contato-mapa iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-  }
-  
-  @media (max-width: 900px) {
-    .contato-section {
-      grid-template-columns: 1fr;
-      gap: 32px;
-      padding: 56px 24px;
-    }
-  }
-  
-  @media (max-width: 640px) {
-    .contato-section {
-      gap: 24px;
-      padding: 44px 44px;
-    }
-  
-    .contato-info h2 {
-      font-size: 1.55rem;
-      margin-bottom: 16px;
-    }
-  
-    .contato-lista {
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-  
-    .contato-lista li {
-      font-size: 0.9rem;
-    }
-  
-    .btn-whatsapp {
-      width: 44px;
-      height: 44px;
-    }
-  
-    .contato-mapa {
-      height: 230px;
-      border-radius: 18px;
-    }
-  }
+}
